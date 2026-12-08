@@ -11,8 +11,8 @@
                 "GuiTools": "./jsm/GUI/GuiTools.js",
                 "LoadingScreen": "./jsm/GUI/LoadingScreen.js",
                 "itowns_widgets": "../dist/itowns_widgets.js",
-                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+                "three": "https://unpkg.com/three@0.182.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.182.0/examples/jsm/"
             }
         }
         </script>
@@ -25,7 +25,6 @@
     </head>
     <body>
         <div id="viewerDiv"></div>
-        <div id="miniDiv"></div>
 
         <script type="module">
 
@@ -34,7 +33,24 @@
             import * as THREE from 'three';
             import * as itowns from 'itowns';
             import * as debug from 'debug';
+
+            const marsRealisticParams = {
+                rayleighScattering: new THREE.Vector3(0.00199, 0.00092, 0.00045),
+                mieScattering: new THREE.Vector3(0.003, 0.002, 0.0015),
+                mieExtinction: new THREE.Vector3(0.0033, 0.0022, 0.00165),
+                miePhaseFunctionG: 0.7,
+            };
+
+            const marsSimpleParams = {
+                skyAltitude: 100000, // Closer to ground
+                skyColor: 0xd99b75, // Orange sky
+                fogColor: 0xd6ad9a, // Beige fog
+            }
+
             import * as itowns_widgets from 'itowns_widgets';
+
+            window.itowns = itowns;
+            window.THREE = THREE;
             // # Simple Globe viewer
             // Define initial camera position
             // mars crs projection is EPSG:104905
@@ -52,24 +68,22 @@
 
             // Instanciate iTowns GlobeView*
             var view = new itowns.GlobeView(viewerDiv, placement, {
-                atmosphere: {
-                    Kr: 0.0025,
-                    Km: 0.0015,
-                    ESun: 15.0,
-                    g: -0.950,
-                    innerRadius: 6400000,
-                    outerRadius: 6600000,
-                    wavelength: [0.350, 0.470, 0.575],
-                    scaleDepth: 0.38,
-                }
+                realisticSky: marsRealisticParams,
+                simpleSky: marsSimpleParams,
+                realisticLighting: true,
+                farFactor: 0.6, // Less aggressive horizon scaling for this ellipsoid-based demo
             });
+            window.view = view;
+
+            view.skyController.realisticSky.sky.material.moon = false;
             setupLoadingScreen(viewerDiv, view);
 
             // Add a tms imagery source
             var tmsMarsSource = new itowns.TMSSource({
                     // crs: 'EPSG:104905',
                     crs: 'EPSG:4326',
-                    url : 'https://api.nasa.gov/mars-wmts/catalog/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0//default/default028mm/${z}/${y}/${x}.jpg',
+                    url: 'https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/{z}/{y}/{x}.jpg',
+                    // url : 'https://api.nasa.gov/mars-wmts/catalog/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0//default/default028mm/{z}/${y}/{x}.jpg',
                     zoom: { min: 0, max: 9 },
                 })
 
@@ -88,7 +102,7 @@
                 source: new itowns.TMSSource({
                     // crs: 'EPSG:104905',
                     crs: 'EPSG:4326',
-                    url : 'https://api.nasa.gov/mars-wmts/catalog/Mars_MGS_MOLA_DEM_mosaic_global_463m_8/1.0.0//default/default028mm/${z}/${y}/${x}.png',
+                    url : 'https://api.nasa.gov/mars-wmts/catalog/Mars_MGS_MOLA_DEM_mosaic_global_463m_8/1.0.0//default/default028mm/{z}/{y}/{x}.png',
                     zoom: { min: 0, max: 5 },
                 }),
             });
@@ -96,18 +110,8 @@
 
             var menuGlobe = new GuiTools('menuDiv', view);
 
-            const atmosphere = view.getLayerById('atmosphere');
-            atmosphere.setRealisticOn(true);
-
-            const cRL = menuGlobe.addGUI('RealisticLighting', true, function (v) {
-                atmosphere.setRealisticOn(v);
-                view.notifyChange(atmosphere);
-            });
-
+            debug.createRealisticLightingDebugUI(menuGlobe.gui, view);
             debug.createTileDebugUI(menuGlobe.gui, view);
-            window.view = view;
-            window.itowns = itowns;
-            window.THREE = THREE;
 
         </script>
     </body>

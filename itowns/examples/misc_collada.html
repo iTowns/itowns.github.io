@@ -12,8 +12,8 @@
                 "GuiTools": "./jsm/GUI/GuiTools.js",
                 "LoadingScreen": "./jsm/GUI/LoadingScreen.js",
                 "itowns_widgets": "../dist/itowns_widgets.js",
-                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+                "three": "https://unpkg.com/three@0.182.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.182.0/examples/jsm/"
             }
         }
         </script>
@@ -41,6 +41,9 @@
             import * as debug from 'debug';
             import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
 
+            window.itowns = itowns;
+            window.THREE = THREE;
+
             // ---------- CREATE A GlobeView FOR SUPPORTING DATA VISUALIZATION : ----------
 
             // Define camera initial position
@@ -56,23 +59,30 @@
 
             // Create a GlobeView
             const view = new itowns.GlobeView(viewerDiv, placement);
+            window.view = view;
 
             // Setup loading screen and debug menu
             setupLoadingScreen(viewerDiv, view);
             const debugMenu = new GuiTools('menuDiv', view);
 
+            // Add ambient light to globally illuminates all objects
+            const light = new THREE.AmbientLight(0x404040, 40);
+            view.scene.add(light);
 
 
             // ---------- DISPLAY CONTEXTUAL DATA : ----------
 
+            const [orthoConfig, ignMntHighResConfig, worldDtmConfig] = await Promise.all([
+                itowns.Fetcher.json('./layers/JSONLayers/Ortho.json'),
+                itowns.Fetcher.json('./layers/JSONLayers/IGN_MNT_HIGHRES.json'),
+                itowns.Fetcher.json('./layers/JSONLayers/WORLD_DTM.json'),
+            ]);
+
             // Display ortho-images
-            itowns.Fetcher.json('./layers/JSONLayers/Ortho.json')
-                .then(function _(config) {
-                    config.source = new itowns.WMTSSource(config.source);
-                    view.addLayer(
-                        new itowns.ColorLayer('Ortho', config),
-                    ).then(debugMenu.addLayerGUI.bind(debugMenu));
-                });
+            orthoConfig.source = new itowns.WMTSSource(orthoConfig.source);
+            view.addLayer(
+                new itowns.ColorLayer('Ortho', orthoConfig),
+            ).then(debugMenu.addLayerGUI.bind(debugMenu));
 
             // Display elevation data
             function addElevationLayerFromConfig(config) {
@@ -81,10 +91,8 @@
                     new itowns.ElevationLayer(config.id, config),
                 ).then(debugMenu.addLayerGUI.bind(debugMenu));
             }
-            itowns.Fetcher.json('./layers/JSONLayers/IGN_MNT_HIGHRES.json')
-                .then(addElevationLayerFromConfig);
-            itowns.Fetcher.json('./layers/JSONLayers/WORLD_DTM.json')
-                .then(addElevationLayerFromConfig);
+            addElevationLayerFromConfig(ignMntHighResConfig);
+            addElevationLayerFromConfig(worldDtmConfig);
 
 
 
@@ -95,7 +103,15 @@
 
             const loader = new ColladaLoader();
             loader.load(url, function (collada) {
-                const model = collada.scene;
+                // collada.scene is a THREE.Scene object; adding it directly
+                // to view.scene can break the iTowns rendering (black
+                // screen) if it contains a light source
+                const model = new THREE.Group();
+                for(const child of collada.scene.children) {
+                    if (child.type !== "PointLight") {
+                        model.add(child);
+                    }
+                }
 
                 // building coordinate
                 const coord = new itowns.Coordinates(
@@ -119,11 +135,7 @@
 
             // Warning: the following code is not part of this example, those
             // variables are only exposed for internal functional test uses.
-            window.view = view;
 
-            window.view = view;
-            window.itowns = itowns;
-            window.THREE = THREE;
 
         </script>
     </body>

@@ -11,8 +11,8 @@
                 "GuiTools": "./jsm/GUI/GuiTools.js",
                 "LoadingScreen": "./jsm/GUI/LoadingScreen.js",
                 "itowns_widgets": "../dist/itowns_widgets.js",
-                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+                "three": "https://unpkg.com/three@0.182.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.182.0/examples/jsm/"
             }
         }
         </script>
@@ -35,11 +35,11 @@
   </head>
   <body>
     <div id="viewerDiv"></div>
-    <script src="js/GUI/LoadingScreen.js"></script>
     <script type="module">
 
       import GuiTools from 'GuiTools';
       import * as THREE from 'three';
+      import setupLoadingScreen from 'LoadingScreen';
       import * as itowns from 'itowns';
       import * as debug from 'debug';
       import * as itowns_widgets from 'itowns_widgets';
@@ -79,7 +79,7 @@
             },
         });
       }
- 
+
       const debugMenu = new GuiTools("menuDiv", view);
       setupLoadingScreen(viewerDiv, view);
 

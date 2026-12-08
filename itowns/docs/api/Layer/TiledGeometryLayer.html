@@ -66,10 +66,10 @@ then it is subdivided into 4 tiles with a zoom greater than 1.</p></div>
             <span class="type">Array</span>, 
     
         builder:
-            <span class="type">Object</span>, 
+            <span class="type">object</span>, 
     
         config:
-            <span class="type">Object</span>
+            <span class="type">object</span>
     
 
 )
@@ -228,6 +228,23 @@ Useful when the layer opacity &lt; 1</p>
     
 </div>
 
+            <hr/>
+        
+            
+
+<div class="property">
+    <h3>
+        <span class="property-name">renderTargetCache</span>
+        : <span class="type">RenderTargetCache</span>
+    </h3>
+
+    
+        <div class="description">
+            <p>Manages render target caching and disposal</p>
+        </div>
+    
+</div>
+
             
         
     
@@ -314,7 +331,8 @@ method.</p></span>
     
         
             <div class="description">
-                <p>All layer's 3D objects are removed from the scene and disposed from the video device.</p>
+                <p>All layer's 3D objects are removed from the scene and disposed from the video device.
+Also disposes the render target cache.</p>
             </div>
         
     
@@ -417,6 +435,60 @@ attach a layer.</p>
 
 <div class="method">
     <h3>
+        <span class="method-name">getObjectToUpdateForAttachedLayers</span>
+        (
+
+
+    
+    
+        obj:
+            <span class="type">THREE.Object3D</span>
+    
+
+)
+        :
+            
+                <span class="type">Object</span>
+
+            
+        
+    </h3>
+
+    
+        
+    
+
+    
+
+    
+        <h4>Parameters</h4>
+        
+
+<ul class="params">
+    
+    <li>
+        <code>obj</code>
+        
+        
+
+        
+    </li>
+    
+</ul>
+
+    
+
+    
+        
+    
+</div>
+
+            <hr/>
+        
+            
+
+<div class="method">
+    <h3>
         <span class="method-name">pickObjectsAt</span>
         (
 
@@ -427,7 +499,7 @@ attach a layer.</p>
             <span class="type"><a onclick="window.parent.goTo('api/View/View.html','api/View/View')" title="View">View</a></span>, 
     
         coordinates:
-            <span class="type">Object</span>, 
+            <span class="type">object</span>, 
     
         radius:
             <span class="type">number</span>, 
@@ -530,7 +602,7 @@ should have at least <code>x</code> and <code>y</code> properties.</p></span>
     
     
         context:
-            <span class="type">Object</span>, 
+            <span class="type">object</span>, 
     
         sources:
             <span class="type">Set.&lt;(<a href="api/Layer/GeometryLayer.html">GeometryLayer</a>|<a href="api/Base/TileMesh.html">TileMesh</a>)></span>
@@ -625,18 +697,13 @@ generate a list of nodes to update.</p></span>
     
     
         context:
-            <span class="type">Object</span>, 
+            <span class="type">object</span>, 
     
         node:
             <span class="type"><a onclick="window.parent.goTo('api/Base/TileMesh.html','api/Base/TileMesh')" title="TileMesh">TileMesh</a></span>
     
 
 )
-        :
-            
-                <span class="type">Promise</span>
-
-            
         
     </h3>
 
@@ -654,10 +721,6 @@ current node and the view of the context will be notified of this change.</p>
     
 
     
-                <h4>Returns</h4>
-                
-                    <p>{ description_of_the_return_value }</p>
-                
 
     
         <h4>Parameters</h4>
@@ -707,10 +770,7 @@ current node and the view of the context will be notified of this change.</p>
     
     
         context:
-            <span class="type">Object</span>, 
-    
-        layer:
-            <span class="type"><a onclick="window.parent.goTo('api/Layer/PlanarLayer.html','api/Layer/PlanarLayer')" title="PlanarLayer">PlanarLayer</a></span>, 
+            <span class="type">object</span>, 
     
         node:
             <span class="type"><a onclick="window.parent.goTo('api/Base/TileMesh.html','api/Base/TileMesh')" title="TileMesh">TileMesh</a></span>
@@ -758,16 +818,6 @@ current node and the view of the context will be notified of this change.</p>
     </li>
     
     <li>
-        <code>layer</code>
-        
-        
-            &mdash; <span><p>This layer, parameter to be removed.</p></span>
-        
-
-        
-    </li>
-    
-    <li>
         <code>node</code>
         
         
@@ -799,7 +849,7 @@ current node and the view of the context will be notified of this change.</p>
     
     
         context:
-            <span class="type">Object</span>, 
+            <span class="type">object</span>, 
     
         layer:
             <span class="type"><a onclick="window.parent.goTo('api/Layer/Layer.html','api/Layer/Layer')" title="Layer">Layer</a></span>, 
@@ -811,7 +861,7 @@ current node and the view of the context will be notified of this change.</p>
 )
         :
             
-                <span class="type">Object</span>
+                <span class="type">object</span>
 
             
         
@@ -883,119 +933,9 @@ have been aligned.</p></span>
     
 
     
-        <hr class="title-divider"/>
-        <h2>Static Methods</h2>
-        
-            
-
-<div class="method">
-    <h3>
-        <span class="method-name">hasEnoughTexturesToSubdivide</span>
-        (
-
-
-    
-    
-        context:
-            <span class="type">Object</span>, 
-    
-        node:
-            <span class="type"><a onclick="window.parent.goTo('api/Base/TileMesh.html','api/Base/TileMesh')" title="TileMesh">TileMesh</a></span>
-    
-
-)
-        :
-            
-                <span class="type">boolean</span>
-
-            
-        
-    </h3>
-
-    
-        
-            <div class="description">
-                <p>Tell if a node has enough elevation or color textures to subdivide.
-Subdivision is prevented if:</p>
-<ul>
- <li>the node is covered by at least one elevation layer and if the node
- doesn't have an elevation texture yet</li>
- <li>a color texture is missing</li>
-</ul>
-            </div>
-        
-    
-
-    
-                <h4>Returns</h4>
-                
-                    <p>False if the node can not be subdivided, true
-otherwise.</p>
-                
-
-    
-        <h4>Parameters</h4>
-        
-
-<ul class="params">
-    
-    <li>
-        <code>context</code>
-        
-        
-            &mdash; <span><p>The context of the update; see the MainLoop for more informations.</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>node</code>
-        
-        
-            &mdash; <span><p>The node to subdivide.</p></span>
-        
-
-        
-    </li>
-    
-</ul>
 
     
 
-    
-        
-    
-</div>
-
-            
-        
-    
-
-    
-
-    
-        <hr class="title-divider"/>
-        <h2>Events</h2>
-        
-            
-
-<div class="event">
-    <h3>
-        <span class="event-name">opacity-property-changed</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fires when the opacity of the layer has changed.</p>
-        </div>
-    
-
-    
-</div>
-
-            
-        
     
 
 

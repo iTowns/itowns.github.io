@@ -32,7 +32,8 @@
 configuration options accessible through the tilesRenderer property of this class. see the
 <a href="https://github.com/NASA-AMMOS/3DTilesRendererJS/blob/master/README.md">3DTilesRendererJS doc</a>. Also note that
 the cache is shared amongst 3D tiles layers and can be configured through tilesRenderer.lruCache (see the
-<a href="https://github.com/NASA-AMMOS/3DTilesRendererJS/blob/master/README.md#lrucache-1">following documentation</a>.</p></div>
+<a href="https://github.com/NASA-AMMOS/3DTilesRendererJS/blob/master/README.md#lrucache-1">following documentation</a>.
+The cache max byte size is configured to 1GB, but it can also be configured with tilesRenderer.lruCache.maxBytesSize.</p></div>
     
 
     
@@ -49,10 +50,10 @@ the cache is shared amongst 3D tiles layers and can be configured through tilesR
     
     
         id:
-            <span class="type">String</span>, 
+            <span class="type">string</span>, 
     
         config:
-            <span class="type">Object</span>
+            <span class="type">object</span>
     
 
 )
@@ -143,8 +144,9 @@ CLASSIFICATION uses a classification property of the batch table to color points
         
         
             &mdash; <span><p><a onclick="window.parent.goTo('api/Points/PointsMaterial.html','api/Points/PointsMaterial')" title="PointsMaterial">PointsMaterial</a> Point cloud size mode (passed to <a onclick="window.parent.goTo('api/Points/PointsMaterial.html','api/Points/PointsMaterial')" title="PointsMaterial">PointsMaterial</a>).
-Only 'VALUE' or 'ATTENUATED' are possible. VALUE use constant size, ATTENUATED compute size depending on distance
-from point to camera.</p></span>
+Only 'VALUE' or 'ATTENUATED' or 'ADAPTIVE' are possible. VALUE use constant size, ATTENUATED compute size depending on distance
+from point to camera and ADAPTIVE computes the point size on a per-point basis rather than on a per-node basis.
+<strong>Warning:</strong> ADAPTIVE work only if point cloud is an octree</p></span>
         
 
         
@@ -415,7 +417,7 @@ has not yet been loaded.</li>
 )
         :
             
-                <span class="type">Object|null</span>
+                <span class="type">object|null</span>
 
             
         
@@ -483,7 +485,7 @@ objects picked under mouse coordinates computed with view.pickObjectsAt(..).</p>
 )
         :
             
-                <span class="type">Promise.&lt;(Object|null)></span>
+                <span class="type">Promise.&lt;(object|null)></span>
 
             
         
@@ -654,12 +656,6 @@ should have at least <code>x</code> and <code>y</code> properties.</p></span>
         (
 
 
-    
-    
-        context:
-            <span class="type"><a onclick="window.parent.goTo('api/View/View.html','api/View/View')" title="View">View</a></span>
-    
-
 )
         :
             
@@ -681,24 +677,6 @@ internally when the layer is added to the view.</p>
     
 
     
-        <h4>Parameters</h4>
-        
-
-<ul class="params">
-    
-    <li>
-        <code>context</code>
-        
-        
-            &mdash; <span><p>the context the layer has been added to.</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
 
     
         
@@ -713,246 +691,6 @@ internally when the layer is added to the view.</p>
 
     
 
-    
-        <hr class="title-divider"/>
-        <h2>Events</h2>
-        
-            
-
-<div class="event">
-    <h3>
-        <span class="event-name">dispose-model</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fired when a tile model is disposed</p>
-        </div>
-    
-
-    
-        <h4>Properties</h4>
-        
-        
-
-<ul class="params">
-    
-    <li>
-        <code>scene: <span class="type">THREE.Group</span></code>
-        
-        
-            &mdash; <span><p>the model (tile content) that is disposed</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>tile: <span class="type">Object</span></code>
-        
-        
-            &mdash; <span><p>the tile metadata from the tileset</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="event">
-    <h3>
-        <span class="event-name">load-model</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fired when a tile model is loaded</p>
-        </div>
-    
-
-    
-        <h4>Properties</h4>
-        
-        
-
-<ul class="params">
-    
-    <li>
-        <code>scene: <span class="type">THREE.Group</span></code>
-        
-        
-            &mdash; <span><p>the model (tile content) parsed in a THREE.GROUP</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>tile: <span class="type">Object</span></code>
-        
-        
-            &mdash; <span><p>the tile metadata from the tileset</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="event">
-    <h3>
-        <span class="event-name">load-tile-set</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fired when a new root or child tile set is loaded</p>
-        </div>
-    
-
-    
-        <h4>Properties</h4>
-        
-        
-
-<ul class="params">
-    
-    <li>
-        <code>tileset: <span class="type">Object</span></code>
-        
-        
-            &mdash; <span><p>the tileset json parsed in an Object</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>url: <span class="type">String</span></code>
-        
-        
-            &mdash; <span><p>tileset url</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="event">
-    <h3>
-        <span class="event-name">tile-visibility-change</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fired when a tiles visibility changes</p>
-        </div>
-    
-
-    
-        <h4>Properties</h4>
-        
-        
-
-<ul class="params">
-    
-    <li>
-        <code>scene: <span class="type">THREE.Group</span></code>
-        
-        
-            &mdash; <span><p>the model (tile content) parsed in a THREE.GROUP</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>tile: <span class="type">Object</span></code>
-        
-        
-            &mdash; <span><p>the tile metadata from the tileset</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>visible: <span class="type">boolean</span></code>
-        
-        
-            &mdash; <span><p>the tile visible state</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="event">
-    <h3>
-        <span class="event-name">tiles-load-end</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fired when all visible tiles are loaded (can be fired multiple times, e.g. when the camera moves and new tiles
-are loaded)</p>
-        </div>
-    
-
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="event">
-    <h3>
-        <span class="event-name">tiles-load-start</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fired when a new batch of tiles start loading (can be fired multiple times, e.g. when the camera moves and new tiles
-start loading)</p>
-        </div>
-    
-
-    
-</div>
-
-            
-        
     
 
 

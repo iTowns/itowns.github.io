@@ -1,7 +1,6 @@
-<!DOCTYPE html>
 <html>
     <head>
-        <title>Point Cloud on globe</title>
+        <title>iTowns - Potree 3d loader</title>
 
         <script type="importmap">
         {
@@ -11,8 +10,8 @@
                 "lil": "https://unpkg.com/lil-gui@0.19.2/dist/lil-gui.esm.min.js",
                 "LoadingScreen": "./jsm/GUI/LoadingScreen.js",
                 "itowns_widgets": "../dist/itowns_widgets.js",
-                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+                "three": "https://unpkg.com/three@0.182.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.182.0/examples/jsm/"
             }
         }
         </script>
@@ -45,6 +44,7 @@
     <body>
         <div id="viewerDiv"></div>
         <div id="info"></div>
+
         <script type="module">
 
             import lil from 'lil';
@@ -53,6 +53,10 @@
             import * as itowns from 'itowns';
             import * as debug from 'debug';
             import * as itowns_widgets from 'itowns_widgets';
+            import { zoomToLayerGlobe } from './jsm/PointCloudHelper.js';
+
+            window.itowns = itowns;
+            window.THREE = THREE;
 
             var potreeLayer;
             var oldPostUpdate;
@@ -65,29 +69,56 @@
 
             debugGui = new lil();
 
-            var placement = {
-                coord: new itowns.Coordinates('EPSG:4326',  4.631512, 43.675626),
-                range: 100,
-                tilt: 45,
-                heading: -60
-            }
-
-            view = new itowns.GlobeView(viewerDiv, placement, { handleCollision: false });
+            var view = new itowns.GlobeView(viewerDiv);
+            window.view = view;
             setupLoadingScreen(viewerDiv, view);
 
             view.controls.minDistance = 50;
 
+            const [ignMntHighResConfig, orthoConfig] = await Promise.all([
+                itowns.Fetcher.json('./layers/JSONLayers/IGN_MNT_HIGHRES.json'),
+                itowns.Fetcher.json('./layers/JSONLayers/Ortho.json'),
+            ]);
+            ignMntHighResConfig.source = new itowns.WMTSSource(ignMntHighResConfig.source);
+            var elevationLayer = new itowns.ElevationLayer(ignMntHighResConfig.id, ignMntHighResConfig);
+            view.addLayer(elevationLayer);
+            orthoConfig.source = new itowns.WMTSSource(orthoConfig.source);
+            var orthoLayer = new itowns.ColorLayer(orthoConfig.id, orthoConfig);
+            view.addLayer(orthoLayer);
+
+            /* OTHER dataset
+            Donnees geocentrique -> probleme pour le placement camera
+            name = 'eglise_saint_blaise_arles';
+            const url = 'https://raw.githubusercontent.com/gmaillet/dataset/master/';
+            const file = 'eglise_saint_blaise_arles.js';
+            const crs = 'EPSG:4978';
+            */
+
+            // itowns.CRS.defs("EPSG:25831","+proj=utm +zone=31 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs +type=crs");
+            // name = 'Sagrada Familia';
+            // const url = 'https://betaserver.icgc.cat/potree12/resources/pointclouds/templesagradafamilia/cloud.js';
+            // const crs = 'EPSG:25831';
+
+            itowns.CRS.defs("EPSG:32755","+proj=utm +zone=55 +south +datum=WGS84 +units=m +no_defs +type=crs");
+            const name = 'Melbourne';
+            const url = 'https://raw.githubusercontent.com/masonproco/melbournePotree/f1a32efa243bd3c7a61f975e3c1155078ecf73d5/pointcloud/cloud.js';
+            const crs = 'EPSG:32755';
+
             // Configure Point Cloud layer
-            potreeLayer = new itowns.PotreeLayer('eglise_saint_blaise_arles', {
-                source: new itowns.PotreeSource({
-                    file: 'eglise_saint_blaise_arles.js',
-                    url: 'https://raw.githubusercontent.com/gmaillet/dataset/master/',
-                    crs: view.referenceCrs,
-                }),
+            const potreeSource = new itowns.PotreeSource({
+                    url,
+                    crs,
+                });
+
+            potreeLayer = new itowns.PotreeLayer(name, {
+                source: potreeSource,
             });
 
             // add potreeLayer to scene
             function onLayerReady() {
+                zoomToLayerGlobe(view, potreeLayer);
+
+                // add GUI
                 debug.PointCloudDebug.initTools(view, potreeLayer, debugGui);
 
                 // update stats window
@@ -96,23 +127,10 @@
                     info.textContent = potreeLayer.displayedCount.toLocaleString() + ' points';
                 });
             }
-            window.view = view;
 
             itowns.View.prototype.addLayer.call(view, potreeLayer).then(onLayerReady);
 
-            itowns.Fetcher.json('./layers/JSONLayers/IGN_MNT_HIGHRES.json').then(function _(config) {
-                config.source = new itowns.WMTSSource(config.source);
-                var layer = new itowns.ElevationLayer(config.id, config);
-                view.addLayer(layer);
-            });
-            itowns.Fetcher.json('./layers/JSONLayers/Ortho.json').then(function _(config) {
-                config.source = new itowns.WMTSSource(config.source);
-                var layer = new itowns.ColorLayer(config.id, config);
-                view.addLayer(layer);
-            });
-            window.view = view;
-            window.itowns = itowns;
-            window.THREE = THREE;
+
 
         </script>
     </body>

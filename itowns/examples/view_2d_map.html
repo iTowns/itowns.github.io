@@ -11,8 +11,8 @@
                 "GuiTools": "./jsm/GUI/GuiTools.js",
                 "LoadingScreen": "./jsm/GUI/LoadingScreen.js",
                 "itowns_widgets": "../dist/itowns_widgets.js",
-                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+                "three": "https://unpkg.com/three@0.182.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.182.0/examples/jsm/"
             }
         }
         </script>
@@ -34,6 +34,9 @@
             import * as itowns from 'itowns';
             import * as debug from 'debug';
             import * as itowns_widgets from 'itowns_widgets';
+
+            window.itowns = itowns;
+            window.THREE = THREE;
             // # Orthographic viewer
 
             // Define geographic extent: CRS, min/max X, min/max Y
@@ -58,14 +61,14 @@
                     maxResolution: 0.005  // a pixel shall not represent a metric size smaller than 5 mm
                 },
             });
+            window.view = view;
 
             setupLoadingScreen(viewerDiv, view);
 
             // Add a TMS imagery source
-            var opensmSource = new itowns.TMSSource({
+            const opensmSource = new itowns.TMSSource({
                 isInverted: true,
-                // eslint-disable-next-line no-template-curly-in-string
-                url: 'https://watercolormaps.collection.cooperhewitt.org/tile/watercolor/${z}/${x}/${y}.jpg',
+                url: 'https://watercolormaps.collection.cooperhewitt.org/tile/watercolor/{z}/{x}/{y}.jpg',
                 networkOptions: { crossOrigin: 'anonymous' },
                 extent,
                 crs: 'EPSG:3857',
@@ -76,10 +79,7 @@
             });
 
             // Add a TMS imagery layer
-            var opensmLayer = new itowns.ColorLayer('OPENSM', {
-                updateStrategy: {
-                    type: itowns.STRATEGY_DICHOTOMY,
-                },
+            const opensmLayer = new itowns.ColorLayer('OPENSM', {
                 source: opensmSource,
             });
 
@@ -93,9 +93,6 @@
 
             // Request redraw
             view.notifyChange();
-            window.view = view;
-            window.itowns = itowns;
-            window.THREE = THREE;
 
         </script>
     </body>

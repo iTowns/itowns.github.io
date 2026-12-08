@@ -22,12 +22,10 @@
     <h1>
         OBB
         
-            <span class="extends">extends THREE.Object3D</span>
-        
     </h1>
 
     
-        <div class="description"><p>Oriented bounding box</p></div>
+        <div class="description"><p>Represents an oriented bounding box.</p></div>
     
 
     
@@ -66,9 +64,11 @@
     
     <li>
         <code>min</code>
+        (optional)
         
-        
-            &mdash; <span><p>representing the lower (x, y, z) boundary of the box. Default is ( + Infinity, + Infinity, + Infinity ).</p></span>
+            &mdash; <span><p>(optional) A THREE.Vector3 representing the lower
+(x, y, z) boundary of the box.
+Default is ( + Infinity, + Infinity, + Infinity ).</p></span>
         
 
         
@@ -76,9 +76,11 @@
     
     <li>
         <code>max</code>
+        (optional)
         
-        
-            &mdash; <span><p>representing the lower upper (x, y, z) boundary of the box. Default is ( - Infinity, - Infinity, - Infinity ).</p></span>
+            &mdash; <span><p>(optional) A THREE.Vector3 representing the upper
+(x, y, z) boundary of the box.
+Default is ( - Infinity, - Infinity, - Infinity ).</p></span>
         
 
         
@@ -105,32 +107,60 @@
 
 <div class="method">
     <h3>
-        <span class="method-name">clone</span>
+        <span class="method-name">clampZ</span>
         (
 
 
-)
-        :
-            
-                <span class="type"><a onclick="window.parent.goTo('api/Geographic/OBB.html','api/Geographic/OBB')" title="OBB">OBB</a></span>
+    
+    
+        zmin:
+            <span class="type">number</span>, 
+    
+        zmax:
+            <span class="type">number</span>
+    
 
-            
+)
         
     </h3>
 
     
         
             <div class="description">
-                <p>Creates a new instance of the object with same properties than original.</p>
+                <p>Clamped the OBB on the z axes of the OBB.box3D.</p>
             </div>
         
     
 
     
-                <h4>Returns</h4>
-                
-                    <p>Copy of this object.</p>
-                
+
+    
+        <h4>Parameters</h4>
+        
+
+<ul class="params">
+    
+    <li>
+        <code>zmin</code>
+        
+        
+            &mdash; <span><p>The min z value for clamping.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>zmax</code>
+        
+        
+            &mdash; <span><p>the max z value for clamping.</p></span>
+        
+
+        
+    </li>
+    
+</ul>
 
     
 
@@ -156,27 +186,18 @@
     
 
 )
-        :
-            
-                <span class="type"><a onclick="window.parent.goTo('api/Geographic/OBB.html','api/Geographic/OBB')" title="OBB">OBB</a></span>
-
-            
         
     </h3>
 
     
         
             <div class="description">
-                <p>Copy the property of OBB</p>
+                <p>Copies the property from cOBB to this OBB.</p>
             </div>
         
     
 
     
-                <h4>Returns</h4>
-                
-                    <p>the copy</p>
-                
 
     
         <h4>Parameters</h4>
@@ -216,7 +237,7 @@
     
     
         sphere:
-            <span class="type">Sphere</span>
+            <span class="type">THREE.Sphere</span>
     
 
 )
@@ -231,7 +252,7 @@
     
         
             <div class="description">
-                <p>Determines if the sphere is above the XY space of the box</p>
+                <p>Determines if the sphere is above the XY space of the box.</p>
             </div>
         
     
@@ -239,7 +260,8 @@
     
                 <h4>Returns</h4>
                 
-                    <p>True if sphere is above the XY space of the box, False otherwise.</p>
+                    <p>true if the sphere is above the XY space of the box, false
+otherwise.</p>
                 
 
     
@@ -273,6 +295,76 @@
 
 <div class="method">
     <h3>
+        <span class="method-name">projOBB</span>
+        (
+
+
+    
+    
+        crsIn:
+            <span class="type">ProjectionLike</span>, 
+    
+        crsOut:
+            <span class="type">ProjectionLike</span>
+    
+
+)
+        
+    </h3>
+
+    
+        
+            <div class="description">
+                <p>Project the OBB in a specified crs.
+The OBB new position will be the initial OBB center
+projected at z=0 in the initial crs.</p>
+            </div>
+        
+    
+
+    
+
+    
+        <h4>Parameters</h4>
+        
+
+<ul class="params">
+    
+    <li>
+        <code>crsIn</code>
+        
+        
+            &mdash; <span><p>The initial crs (at the creation of the OBB)</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>crsOut</code>
+        
+        
+            &mdash; <span><p>The crs in which we want the obb to be projected</p></span>
+        
+
+        
+    </li>
+    
+</ul>
+
+    
+
+    
+        
+    
+</div>
+
+            <hr/>
+        
+            
+
+<div class="method">
+    <h3>
         <span class="method-name">setFromExtent</span>
         (
 
@@ -280,7 +372,7 @@
     
     
         extent:
-            <span class="type">Extent</span>, 
+            <span class="type"><a onclick="window.parent.goTo('api/Geographic/Extent.html','api/Geographic/Extent')" title="Extent">Extent</a></span>, 
     
         minHeight:
             <span class="type">number</span>, 
@@ -292,7 +384,7 @@
 )
         :
             
-                <span class="type"><a onclick="window.parent.goTo('api/Geographic/OBB.html','api/Geographic/OBB')" title="OBB">OBB</a></span>
+                <span class="type">this</span>
 
             
         
@@ -301,7 +393,7 @@
     
         
             <div class="description">
-                <p>Compute OBB from extent.
+                <p>Computes the OBB from an extent.
 The OBB resulted can be only in the system 'EPSG:3946'.</p>
             </div>
         
@@ -323,7 +415,8 @@ The OBB resulted can be only in the system 'EPSG:3946'.</p>
         <code>extent</code>
         
         
-            &mdash; <span><p>The extent (with crs 'EPSG:4326') to compute oriented bounding box</p></span>
+            &mdash; <span><p>The extent (with crs 'EPSG:4326') to compute oriented
+bounding box</p></span>
         
 
         
@@ -331,7 +424,7 @@ The OBB resulted can be only in the system 'EPSG:3946'.</p>
     
     <li>
         <code>minHeight</code>
-        
+        (optional)
         
             &mdash; <span><p>The minimum height of OBB</p></span>
         
@@ -341,7 +434,7 @@ The OBB resulted can be only in the system 'EPSG:3946'.</p>
     
     <li>
         <code>maxHeight</code>
-        
+        (optional)
         
             &mdash; <span><p>The maximum height of OBB</p></span>
         
@@ -381,7 +474,7 @@ The OBB resulted can be only in the system 'EPSG:3946'.</p>
     
         
             <div class="description">
-                <p>Update z min, z max and z scale of oriented bounding box</p>
+                <p>Updates the z min, z max and z scale of oriented bounding box.</p>
             </div>
         
     
@@ -396,8 +489,9 @@ The OBB resulted can be only in the system 'EPSG:3946'.</p>
     
     <li>
         <code>elevation</code>
-        (default: <code>{}</code>)
+        (optional)
         
+            &mdash; <span><p>Elevation parameters</p></span>
         
 
         
@@ -409,7 +503,7 @@ The OBB resulted can be only in the system 'EPSG:3946'.</p>
         <code>elevation.min</code>
         (optional)
         
-            &mdash; <span><p>The minimum of oriented bounding box</p></span>
+            &mdash; <span><p>The minimum elevation</p></span>
         
 
         
@@ -419,7 +513,7 @@ The OBB resulted can be only in the system 'EPSG:3946'.</p>
         <code>elevation.max</code>
         (optional)
         
-            &mdash; <span><p>The maximum of oriented bounding box</p></span>
+            &mdash; <span><p>The maximum elevation</p></span>
         
 
         
@@ -429,7 +523,7 @@ The OBB resulted can be only in the system 'EPSG:3946'.</p>
         <code>elevation.scale</code>
         (optional)
         
-            &mdash; <span><p>The scale of oriented bounding box Z axis</p></span>
+            &mdash; <span><p>The scale of the elevation</p></span>
         
 
         
@@ -439,7 +533,7 @@ The OBB resulted can be only in the system 'EPSG:3946'.</p>
         <code>elevation.geoidHeight</code>
         (optional)
         
-            &mdash; <span><p>The geoid height added to ellipsoid.</p></span>
+            &mdash; <span><p>The geoid height</p></span>
         
 
         
@@ -473,8 +567,8 @@ The OBB resulted can be only in the system 'EPSG:3946'.</p>
 
         <hr class="title-divider"/>
         <h2>Source</h2>
-        <a target="_blank" href="https://github.com/itowns/itowns/blob/master/packages/Main/src/Renderer/OBB.js">
-            packages/Main/src/Renderer/OBB.js
+        <a target="_blank" href="https://github.com/itowns/itowns/blob/master/packages/Main/src/Renderer/OBB.ts">
+            packages/Main/src/Renderer/OBB.ts
         </a>
 
 

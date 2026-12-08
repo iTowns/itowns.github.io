@@ -11,10 +11,10 @@
                 "GuiTools": "./jsm/GUI/GuiTools.js",
                 "LoadingScreen": "./jsm/GUI/LoadingScreen.js",
                 "itowns_widgets": "../dist/itowns_widgets.js",
-                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+                "three": "https://unpkg.com/three@0.182.0/build/three.module.js",
                 "UTIF": "https://esm.sh/utif",
                 "TIFFParser": "./jsm/plugins/TIFFParser.js",
-                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+                "three/addons/": "https://unpkg.com/three@0.182.0/examples/jsm/"
             }
         }
         </script>
@@ -35,6 +35,9 @@
             import * as debug from 'debug';
             import * as itowns_widgets from 'itowns_widgets';
             import TIFFParser from 'TIFFParser';
+
+            window.itowns = itowns;
+            window.THREE = THREE;
             // # Simple Globe viewer
 
             // Define initial camera position
@@ -48,12 +51,13 @@
 
             // Instanciate iTowns GlobeView*
             var view = new itowns.GlobeView(viewerDiv, placement);
+            window.view = view;
             var menuGlobe = new GuiTools('menuDiv', view);
             setupLoadingScreen(viewerDiv, view);
 
             // Add one imagery layer to the scene, read from TIFFs.
             var tiffSource = new itowns.TMSSource({
-                url: 'https://raw.githubusercontent.com/iTowns/iTowns2-sample-data/master/geoid/localcolors/tiff/${z}/localcolors_${x}_${y}.tif',
+                url: 'https://raw.githubusercontent.com/iTowns/iTowns2-sample-data/master/geoid/localcolors/tiff/{z}/localcolors_{x}_{y}.tif',
                 tileMatrixSet: 'WGS84G',
                 crs: 'EPSG:4326',
                 parser: TIFFParser.parse,
@@ -74,19 +78,18 @@
                 var layer = new itowns.ElevationLayer(config.id, config);
                 view.addLayer(layer).then(function _(layer) {
                     layer.scale = 10000;
-                    view.tileLayer.attachedLayers[0].visible = false;
                     menuGlobe.addLayerGUI(layer);
                     menuGlobe.elevationGui.open();
                     menuGlobe.elevationGui.__folders.GEOIDMNT.open();
                 });
             }
-            itowns.Fetcher.json('./layers/JSONLayers/GeoidMNT.json').then(addElevationLayerFromConfig);
+            const [geoidMntConfig] = await Promise.all([
+                itowns.Fetcher.json('./layers/JSONLayers/GeoidMNT.json'),
+            ]);
+            addElevationLayerFromConfig(geoidMntConfig);
 
             const d = new debug.Debug(view, menuGlobe.gui);
             debug.createTileDebugUI(menuGlobe.gui, view, view.tileLayer, d);
-            window.view = view;
-            window.itowns = itowns;
-            window.THREE = THREE;
 
         </script>
     </body>

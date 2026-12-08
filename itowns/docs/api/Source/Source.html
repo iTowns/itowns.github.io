@@ -22,8 +22,6 @@
     <h1>
         Source
         
-            <span class="extends">extends InformationsData</span>
-        
     </h1>
 
     
@@ -47,7 +45,7 @@ set source.</p>
     
     
         source:
-            <span class="type">Object</span>
+            <span class="type">object</span>
     
 
 )
@@ -187,7 +185,7 @@ method with <code>format</code>.</p>
 <div class="property">
     <h3>
         <span class="property-name">networkOptions</span>
-        : <span class="type">Object</span>
+        : <span class="type">object</span>
     </h3>
 
     
@@ -241,7 +239,7 @@ resources.</p>
 <div class="property">
     <h3>
         <span class="property-name">extent</span>
-        : <span class="type">Extent</span>
+        : <span class="type"><a onclick="window.parent.goTo('api/Geographic/Extent.html','api/Geographic/Extent')" title="Extent">Extent</a></span>
     </h3>
 
     
@@ -293,14 +291,14 @@ When calling this method, two parameters are passed:</p>
 
 <div class="method">
     <h3>
-        <span class="method-name">extentInsideLimit</span>
+        <span class="method-name">hasData</span>
         (
 
 
     
     
-        extent:
-            <span class="type">Extent</span>
+        extentOrTile:
+            <span class="type"><a onclick="window.parent.goTo('api/Geographic/Extent.html','api/Geographic/Extent')" title="Extent">Extent</a>|Tile</span>
     
 
 )
@@ -315,7 +313,10 @@ When calling this method, two parameters are passed:</p>
     
         
             <div class="description">
-                <p>Tests if an extent is inside the source limits.</p>
+                <p>Determines whether this source has data intersecting the given extent.</p>
+<p>If the source has no defined extent, it is assumed to cover all areas and
+this method always returns <code>true</code>. Otherwise, the source's extent is
+tested for intersection with the provided extent.</p>
             </div>
         
     
@@ -323,7 +324,8 @@ When calling this method, two parameters are passed:</p>
     
                 <h4>Returns</h4>
                 
-                    <p>True if the extent is inside the limit, false otherwise.</p>
+                    <p><code>true</code> if the source has data for the
+given extent, <code>false</code> otherwise.</p>
                 
 
     
@@ -333,10 +335,10 @@ When calling this method, two parameters are passed:</p>
 <ul class="params">
     
     <li>
-        <code>extent</code>
+        <code>extentOrTile</code>
         
         
-            &mdash; <span><p>Extent to test.</p></span>
+            &mdash; <span><p>The extent or tile to test against.</p></span>
         
 
         
@@ -364,7 +366,7 @@ When calling this method, two parameters are passed:</p>
     
     
         extent:
-            <span class="type">Extent</span>, 
+            <span class="type"><a onclick="window.parent.goTo('api/Geographic/Extent.html','api/Geographic/Extent')" title="Extent">Extent</a></span>, 
     
         out:
             <span class="type"><a onclick="window.parent.goTo('api/Base/FeatureBuildingOptions.html','api/Base/FeatureBuildingOptions')" title="FeatureBuildingOptions">FeatureBuildingOptions</a>|<a onclick="window.parent.goTo('api/Layer/Layer.html','api/Layer/Layer')" title="Layer">Layer</a></span>
@@ -551,7 +553,7 @@ The loaded data is a Feature or Texture.</p>
     
     
         extent:
-            <span class="type">Extent</span>
+            <span class="type"><a onclick="window.parent.goTo('api/Geographic/Extent.html','api/Geographic/Extent')" title="Extent">Extent</a></span>
     
 
 )

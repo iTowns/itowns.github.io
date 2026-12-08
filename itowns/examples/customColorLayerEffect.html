@@ -11,8 +11,8 @@
                 "GuiTools": "./jsm/GUI/GuiTools.js",
                 "LoadingScreen": "./jsm/GUI/LoadingScreen.js",
                 "itowns_widgets": "../dist/itowns_widgets.js",
-                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+                "three": "https://unpkg.com/three@0.182.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.182.0/examples/jsm/"
             }
         }
         </script>
@@ -25,7 +25,6 @@
     </head>
     <body>
         <div id="viewerDiv"></div>
-        <div id="miniDiv"></div>
         <script type="module">
 
             import GuiTools from 'GuiTools';
@@ -34,6 +33,9 @@
             import * as itowns from 'itowns';
             import * as debug from 'debug';
             import * as itowns_widgets from 'itowns_widgets';
+
+            window.itowns = itowns;
+            window.THREE = THREE;
             // # Orthographic viewer
 
             // Define geographic extent: CRS, min/max X, min/max Y
@@ -59,6 +61,7 @@
                     maxResolution: 0.005  // a pixel shall not represent a metric size smaller than 5 mm
                 },
             });
+            window.view = view;
 
             setupLoadingScreen(viewerDiv, view);
 
@@ -82,17 +85,17 @@
                     return result;
                 }
 
-                float edge(sampler2D textu, float stepx, float stepy, vec2 center){
+                float edge(sampler2DArray textu, float stepx, float stepy, vec2 center, float layerIndex){
                     // get samples around pixel
-                    mat3 image = mat3(length(texture2D(textu,center + vec2(-stepx,stepy)).rgb),
-                                      length(texture2D(textu,center + vec2(0,stepy)).rgb),
-                                      length(texture2D(textu,center + vec2(stepx,stepy)).rgb),
-                                      length(texture2D(textu,center + vec2(-stepx,0)).rgb),
-                                      length(texture2D(textu,center).rgb),
-                                      length(texture2D(textu,center + vec2(stepx,0)).rgb),
-                                      length(texture2D(textu,center + vec2(-stepx,-stepy)).rgb),
-                                      length(texture2D(textu,center + vec2(0,-stepy)).rgb),
-                                      length(texture2D(textu,center + vec2(stepx,-stepy)).rgb));
+                    mat3 image = mat3(length(texture(textu, vec3(center + vec2(-stepx,stepy), layerIndex)).rgb),
+                                      length(texture(textu, vec3(center + vec2(0,stepy), layerIndex)).rgb),
+                                      length(texture(textu, vec3(center + vec2(stepx,stepy), layerIndex)).rgb),
+                                      length(texture(textu, vec3(center + vec2(-stepx,0), layerIndex)).rgb),
+                                      length(texture(textu, vec3(center, layerIndex)).rgb),
+                                      length(texture(textu, vec3(center + vec2(stepx,0), layerIndex)).rgb),
+                                      length(texture(textu, vec3(center + vec2(-stepx,-stepy), layerIndex)).rgb),
+                                      length(texture(textu, vec3(center + vec2(0,-stepy), layerIndex)).rgb),
+                                      length(texture(textu, vec3(center + vec2(stepx,-stepy), layerIndex)).rgb));
                     vec2 result;
                     result.x = convolve(sobelKernelX, image);
                     result.y = convolve(sobelKernelY, image);
@@ -103,14 +106,14 @@
             `);
 
             itowns.ShaderChunk.customBodyColorLayer(`
-                ivec2 textureSize2d = textureSize(tex,0);
-                vec2 resolution = vec2(float(textureSize2d.x), float(textureSize2d.y));
+                ivec3 textureSize3d = textureSize(tex, 0);
+                vec2 resolution = vec2(float(textureSize3d.x), float(textureSize3d.y));
 
                 float step = layer.effect_parameter;
 
                 vec2 cuv = pitUV(uv.xy, offsetScale);
 
-                float value = edge(tex, step/resolution.x, step/resolution.y, cuv);
+                float value = edge(tex, step/resolution.x, step/resolution.y, cuv, float(textureOffset));
 
                 color = vec4(vec3(value * 0.8, 0.0, 0.0), value);
             `);
@@ -120,7 +123,7 @@
                 crs: 'EPSG:3857',
                 isInverted: true,
                 format: 'image/png',
-                url: 'https://watercolormaps.collection.cooperhewitt.org/tile/watercolor/${z}/${x}/${y}.jpg',
+                url: 'https://watercolormaps.collection.cooperhewitt.org/tile/watercolor/{z}/{x}/{y}.jpg',
                 tileMatrixSet: 'PM'
             });
 
@@ -150,12 +153,9 @@
                 view.notifyChange(opensmEffectLayer);
             });
 
-            view.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, () => {
+            view.addEventListener(itowns.VIEW_EVENTS.LAYERS_INITIALIZED, () => {
                 itowns.ColorLayersOrdering.moveLayerToIndex(view, 'OPENSM', 0);
             });
-            window.view = view;
-            window.itowns = itowns;
-            window.THREE = THREE;
 
         </script>
     </body>

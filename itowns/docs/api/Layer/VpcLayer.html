@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>VpcLayer - iTowns documentation</title>
+
+    <script src="../../scripts/prettify/prettify.js"> </script>
+    <script src="../../scripts/prettify/lang-css.js"> </script>
+    <link type="text/css" rel="stylesheet" href="../../styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="../../styles/jsdoc-default.css">
+    <link type="text/css" rel="stylesheet" href="../../styles/itowns.css">
+</head>
+
+<body>
+
+
+
+<section>
+
+<article>
+
+    <h1>
+        VpcLayer
+        
+            <span class="extends">extends <a onclick="window.parent.goTo('api/Layer/PointCloudLayer.html','api/Layer/PointCloudLayer')" title="PointCloudLayer">PointCloudLayer</a></span>
+        
+    </h1>
+
+    
+        <div class="description"><p>A layer for <a href="https://github.com/PDAL/wrench/blob/main/vpc-spec.md">Virtual Point Clouds</a> (VPC) datasets.
+See <a onclick="window.parent.goTo('api/Layer/PointCloudLayer.html','api/Layer/PointCloudLayer')" title="PointCloudLayer">PointCloudLayer</a> class for documentation on base properties.</p></div>
+    
+
+    
+        <hr class="title-divider"/>
+        <h2>Constructor</h2>
+        
+
+<div class="method">
+    <h3>
+        <span class="method-name">VpcLayer</span>
+        (
+
+
+    
+    
+        id:
+            <span class="type">string</span>, 
+    
+        config:
+            <span class="type">object</span>
+    
+
+)
+        
+    </h3>
+
+    
+
+    
+
+    
+        <h4>Parameters</h4>
+        
+
+<ul class="params">
+    
+    <li>
+        <code>id</code>
+        
+        
+            &mdash; <span><p>Unique id of the layer.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>config</code>
+        
+        
+            &mdash; <span><p>See <a onclick="window.parent.goTo('api/Layer/PointCloudLayer.html','api/Layer/PointCloudLayer')" title="PointCloudLayer">PointCloudLayer</a> for base pointcloud
+options.</p></span>
+        
+
+        
+    </li>
+    
+</ul>
+
+    
+
+    
+</div>
+
+    
+
+    
+        <hr class="title-divider"/>
+        <h2>Example</h2>
+        
+
+
+    
+
+    <pre class="prettyprint source lang-js"><code>// Create a new VPC layer
+const vpcSource = new VpcSource({
+    url: 'https://data.geopf.fr/chunk/telechargement/download/lidarhd_fxx_ept/vpc/index.vpc',
+});
+
+const vpcLayer = new VpcLayer('VPC', {
+    source: vpcSource,
+});
+
+View.prototype.addLayer.call(view, vpcLayer);</code></pre>
+
+
+    
+
+    
+        <hr class="title-divider"/>
+        <h2>Properties</h2>
+        
+            
+
+<div class="property">
+    <h3>
+        <span class="property-name">isVpcLayer</span>
+        : <span class="type">boolean</span>
+    </h3>
+
+    
+        <div class="description">
+            <p>Used to checkout whether this layer
+is a VpcLayer. Default is <code>true</code>. You should not change this, as it is
+used internally for optimisation.</p>
+        </div>
+    
+</div>
+
+            
+        
+    
+
+    
+        <hr class="title-divider"/>
+        <h2>Methods</h2>
+        
+            
+
+<div class="method">
+    <h3>
+        <span class="method-name">loadData</span>
+        (
+
+
+    
+    
+        elt:
+            <span class="type">PointCloudNode</span>, 
+    
+        context:
+            <span class="type">Context</span>, 
+    
+        layer:
+            <span class="type">this</span>, 
+    
+        distanceToCamera:
+            <span class="type">number</span>
+    
+
+)
+        :
+            
+                <span class="type">void</span>
+
+            
+        
+    </h3>
+
+    
+        
+            <div class="description">
+                <p>Load the data of a node.
+Send a promise to get the data (if not already sent)
+and add the result to the node when resolve.
+Check the visiblility of children to see if the need to be updated
+as well.</p>
+            </div>
+        
+    
+
+    
+                <h4>Returns</h4>
+                
+                    <p>The child nodes to update or [].</p>
+                
+
+    
+        <h4>Parameters</h4>
+        
+
+<ul class="params">
+    
+    <li>
+        <code>elt</code>
+        
+        
+            &mdash; <span><p>The element (node) to load data.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>context</code>
+        
+        
+            &mdash; <span><p>The context.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>layer</code>
+        
+        
+            &mdash; <span><p>The layer on wich the node is attach.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>distanceToCamera</code>
+        
+        
+            &mdash; <span><p>The distance between the camera and the node.</p></span>
+        
+
+        
+    </li>
+    
+</ul>
+
+    
+
+    
+        
+    
+</div>
+
+            <hr/>
+        
+            
+
+<div class="method">
+    <h3>
+        <span class="method-name">update</span>
+        (
+
+
+    
+    
+        context:
+            <span class="type">Context</span>, 
+    
+        layer:
+            <span class="type">this</span>, 
+    
+        root:
+            <span class="type">PointCloudNode</span>
+    
+
+)
+        :
+            
+                <span class="type">Array.&lt;PointCloudNode></span>
+
+            
+        
+    </h3>
+
+    
+        
+            <div class="description">
+                <p>Check if the node need to be rendered. In that case it call the
+node.loadData() on it.</p>
+            </div>
+        
+    
+
+    
+                <h4>Returns</h4>
+                
+                    <p>The child nodes to update or [] if there is none.</p>
+                
+
+    
+        <h4>Parameters</h4>
+        
+
+<ul class="params">
+    
+    <li>
+        <code>context</code>
+        
+        
+            &mdash; <span><p>The context.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>layer</code>
+        
+        
+            &mdash; <span><p>The layer on wich the node is attach.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>root</code>
+        
+        
+            &mdash; <span><p>The element (node) to render.</p></span>
+        
+
+        
+    </li>
+    
+</ul>
+
+    
+
+    
+        
+    
+</div>
+
+            
+        
+    
+
+    
+
+    
+
+    
+
+
+
+        <hr class="title-divider"/>
+        <h2>Source</h2>
+        <a target="_blank" href="https://github.com/itowns/itowns/blob/master/packages/Main/src/Layer/VpcLayer.js">
+            packages/Main/src/Layer/VpcLayer.js
+        </a>
+
+
+
+
+</article>
+
+</section>
+
+<script> prettyPrint(); </script>
+<script src="../../scripts/linenumber.js"> </script>
+</body>
+</html>

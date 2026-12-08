@@ -49,7 +49,7 @@ roads displayed.</p></div>
             <span class="type">string</span>, 
     
         config:
-            <span class="type">Object</span>
+            <span class="type">object</span>
     
 
 )
@@ -156,10 +156,12 @@ if <code>effect_type</code> equals:</p>
         <code>config.addLabelLayer</code>
         (optional)
         
-            &mdash; <span><p>Used to tell if this layer has
-labels to display from its data. For example, it needs to be set to <code>true</code>
-for a layer with vector tiles. If it's <code>true</code> a new <code>LabelLayer</code> is added and attached to this <code>Layer</code>.
-You can also configure it with <a onclick="window.parent.goTo('api/Layer/LabelLayer.html','api/Layer/LabelLayer')" title="LabelLayer">LabelLayer</a> options described below such as: <code>addLabelLayer: { performance: true }</code>.</p></span>
+            &mdash; <span><p>Used to indicate
+whether this layer can display labels from the data. For example, it
+needs to be set for vector tile layers if you want to display labels.
+If set, a new <code>LabelLayer</code> is added and attached to this layer.
+You can also configure it with <a onclick="window.parent.goTo('api/Layer/LabelLayer.html','api/Layer/LabelLayer')" title="LabelLayer">LabelLayer</a> options described below
+such as: <code>addLabelLayer: { performance: true }</code>.</p></span>
         
 
         
@@ -171,8 +173,10 @@ You can also configure it with <a onclick="window.parent.goTo('api/Layer/LabelLa
         <code>config.addLabelLayer.performance</code>
         (optional)
         
-            &mdash; <span><p>In case label layer adding, so remove labels that have no chance of being visible.
-Indeed, even in the best case, labels will never be displayed. By example, if there's many labels.</p></span>
+            &mdash; <span><p>When adding
+a label layer, remove all labels that have no chance of being visible.
+Even if a label is visible, it may never be displayed if there are too
+many labels in the same screen area.</p></span>
         
 
         
@@ -182,7 +186,8 @@ Indeed, even in the best case, labels will never be displayed. By example, if th
         <code>config.addLabelLayer.forceClampToTerrain</code>
         (optional)
         
-            &mdash; <span><p>use elevation layer to clamp label on terrain.</p></span>
+            &mdash; <span><p>Use
+elevation layer to clamp labels to terrain.</p></span>
         
 
         
@@ -406,62 +411,7 @@ of effects. If <code>effect_type</code> equals:</p>
 
 <div class="method">
     <h3>
-        <span class="method-name">delete</span>
-        (
-
-
-    
-    
-        clearCache:
-            <span class="type">boolean</span>
-    
-
-)
-        
-    </h3>
-
-    
-        
-            <div class="description">
-                <p>All layer's textures are removed from scene and disposed from video device.</p>
-            </div>
-        
-    
-
-    
-
-    
-        <h4>Parameters</h4>
-        
-
-<ul class="params">
-    
-    <li>
-        <code>clearCache</code>
-        (optional)
-        
-            &mdash; <span><p>Whether to clear the layer cache or not</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
-
-    
-        
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="method">
-    <h3>
-        <span class="method-name">setupRasterNode</span>
+        <span class="method-name">addRasterTile</span>
         (
 
 
@@ -520,31 +470,58 @@ the ColorLayer textures mapped on this TileMesh.</p>
     
 </div>
 
-            
-        
-    
-
-    
-
-    
-
-    
-        <hr class="title-divider"/>
-        <h2>Events</h2>
+            <hr/>
         
             
 
-<div class="event">
+<div class="method">
     <h3>
-        <span class="event-name">opacity-property-changed</span>
+        <span class="method-name">delete</span>
+        (
+
+
+    
+    
+        clearCache:
+            <span class="type">boolean</span>
+    
+
+)
+        
     </h3>
 
     
-        <div class="description">
-            <p>Fires when the opacity of the layer has changed.</p>
-        </div>
+        
+            <div class="description">
+                <p>All layer's textures are removed from scene and disposed from video device.</p>
+            </div>
+        
     
 
+    
+
+    
+        <h4>Parameters</h4>
+        
+
+<ul class="params">
+    
+    <li>
+        <code>clearCache</code>
+        (optional)
+        
+            &mdash; <span><p>Whether to clear the layer cache or not</p></span>
+        
+
+        
+    </li>
+    
+</ul>
+
+    
+
+    
+        
     
 </div>
 
@@ -552,41 +529,118 @@ the ColorLayer textures mapped on this TileMesh.</p>
         
             
 
-<div class="event">
+<div class="method">
     <h3>
-        <span class="event-name">sequence-property-changed</span>
-    </h3>
+        <span class="method-name">update</span>
+        (
+
 
     
-        <div class="description">
-            <p>Fires when the sequence of the layer has changed, meaning that the order of
-the layer changed in the view it is attached to.</p>
-        </div>
+    
+        context:
+            <span class="type">object</span>, 
+    
+        layer:
+            <span class="type">RasterLayer</span>, 
+    
+        node:
+            <span class="type"><a onclick="window.parent.goTo('api/Base/TileMesh.html','api/Base/TileMesh')" title="TileMesh">TileMesh</a></span>
     
 
-    
-</div>
-
-            <hr/>
-        
+)
+        :
             
-
-<div class="event">
-    <h3>
-        <span class="event-name">visible-property-changed</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fires when the visiblity of the layer has changed.</p>
-        </div>
-    
-
-    
-</div>
+                <span class="type">Promise.&lt;void>|undefined</span>
 
             
         
+    </h3>
+
+    
+        
+            <div class="description">
+                <p>Updates raster data for a node if the layer is active and data is available.
+Creates or recreates the raster tile when needed, then triggers loading.</p>
+            </div>
+        
+    
+
+    
+                <h4>Returns</h4>
+                
+                    <p>A loading promise when an update is scheduled.</p>
+                
+
+    
+        <h4>Parameters</h4>
+        
+
+<ul class="params">
+    
+    <li>
+        <code>context</code>
+        
+        
+            &mdash; <span><p>Update context.</p></span>
+        
+
+        
+            
+
+<ul class="params">
+    
+    <li>
+        <code>context.view</code>
+        
+        
+            &mdash; <span><p>Active view used to schedule loading.</p></span>
+        
+
+        
+    </li>
+    
+</ul>
+
+        
+    </li>
+    
+    <li>
+        <code>layer</code>
+        
+        
+            &mdash; <span><p>Current raster layer.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>node</code>
+        
+        
+            &mdash; <span><p>Tile node to update.</p></span>
+        
+
+        
+    </li>
+    
+</ul>
+
+    
+
+    
+        
+    
+</div>
+
+            
+        
+    
+
+    
+
+    
+
     
 
 

@@ -22,8 +22,6 @@
     <h1>
         PointCloudLayer
         
-            <span class="extends">extends <a onclick="window.parent.goTo('api/Layer/GeometryLayer.html','api/Layer/GeometryLayer')" title="GeometryLayer">GeometryLayer</a></span>
-        
     </h1>
 
     
@@ -49,13 +47,7 @@ directly, but rather implemented using <code>extends</code>.</p></div>
             <span class="type">string</span>, 
     
         config:
-            <span class="type">Object</span>, 
-    
-        options.minElevationRange:
-            <span class="type">number</span>, 
-    
-        options.maxElevationRange:
-            <span class="type">number</span>
+            <span class="type">PointCloudLayerParameters</span>
     
 
 )
@@ -86,7 +78,7 @@ not mandatory, but an error will be emitted if this layer is added a
     
     <li>
         <code>config</code>
-        (optional)
+        
         
             &mdash; <span><p>Optional configuration, all elements in it
 will be merged as is in the layer. For example, if the configuration
@@ -96,43 +88,6 @@ name. See the list of properties to know which one can be specified.</p></span>
         
 
         
-            
-
-<ul class="params">
-    
-    <li>
-        <code>config.source</code>
-        
-        
-            &mdash; <span><p>Description and options of the source See @Layer.</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-        
-    </li>
-    
-    <li>
-        <code>options.minElevationRange</code>
-        (optional)
-        
-            &mdash; <span><p>Min value for the elevation range (default value will be taken from the source.metadata).</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>options.maxElevationRange</code>
-        (optional)
-        
-            &mdash; <span><p>Max value for the elevation range (default value will be taken from the source.metadata).</p></span>
-        
-
-        
     </li>
     
 </ul>
@@ -146,214 +101,6 @@ name. See the list of properties to know which one can be specified.</p></span>
 
     
 
-    
-        <hr class="title-divider"/>
-        <h2>Properties</h2>
-        
-            
-
-<div class="property">
-    <h3>
-        <span class="property-name">isPointCloudLayer</span>
-        : <span class="type">boolean</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Used to checkout whether this layer
-is a PointCloudLayer. Default is <code>true</code>. You should not change this, as it is
-used internally for optimisation.</p>
-        </div>
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="property">
-    <h3>
-        <span class="property-name">group</span>
-        : <span class="type">THREE.Group|THREE.Object3D</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Contains the created
-<code>THREE.Points</code> meshes, usually with an instance of a <code>THREE.Points</code> per node.</p>
-        </div>
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="property">
-    <h3>
-        <span class="property-name">bboxes</span>
-        : <span class="type">THREE.Group|THREE.Object3D</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Contains the bounding boxes
-(<code>THREE.Box3</code>) of the tree, usually one per node.</p>
-        </div>
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="property">
-    <h3>
-        <span class="property-name">octreeDepthLimit</span>
-        : <span class="type">number</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>The depth limit at which to stop
-browsing the octree. Can be used to limit the browsing, without having to
-edit manually the source of the point cloud. No limit by default (<code>-1</code>).</p>
-        </div>
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="property">
-    <h3>
-        <span class="property-name">pointBudget</span>
-        : <span class="type">number</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Maximum number of points to
-display at the same time. This influences the performance of rendering.
-Default to two millions points.</p>
-        </div>
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="property">
-    <h3>
-        <span class="property-name">sseThreshold</span>
-        : <span class="type">number</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Threshold of the <strong>S</strong>creen <strong>S</strong>pace
-<strong>E</strong>rror. Default to <code>2</code>.</p>
-        </div>
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="property">
-    <h3>
-        <span class="property-name">pointSize</span>
-        : <span class="type">number</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>The size (in pixels) of the points.
-Default to <code>4</code>.</p>
-        </div>
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="property">
-    <h3>
-        <span class="property-name">material</span>
-        : <span class="type">THREE.Material|<a onclick="window.parent.goTo('api/Points/PointsMaterial.html','api/Points/PointsMaterial')" title="PointsMaterial">PointsMaterial</a></span>
-    </h3>
-
-    
-        <div class="description">
-            <p>The
-material to use to display the points of the cloud. Be default it is a new
-<code>PointsMaterial</code>.</p>
-        </div>
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="property">
-    <h3>
-        <span class="property-name">mode</span>
-        : <span class="type">number</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>The displaying mode of the points.
-Values are specified in <code>PointsMaterial</code>.</p>
-        </div>
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="property">
-    <h3>
-        <span class="property-name">minIntensityRange</span>
-        : <span class="type">number</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>The minimal intensity of the
-layer. Changing this value will affect the material, if it has the
-corresponding uniform. The value is normalized between 0 and 1.</p>
-        </div>
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="property">
-    <h3>
-        <span class="property-name">maxIntensityRange</span>
-        : <span class="type">number</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>The maximal intensity of the
-layer. Changing this value will affect the material, if it has the
-corresponding uniform. The value is normalized between 0 and 1.</p>
-        </div>
-    
-</div>
-
-            
-        
     
 
     
@@ -364,132 +111,29 @@ corresponding uniform. The value is normalized between 0 and 1.</p>
 
 <div class="method">
     <h3>
-        <span class="method-name">attach</span>
+        <span class="method-name">loadData</span>
         (
 
 
     
+    
+        elt:
+            <span class="type">PointCloudNode</span>, 
+    
+        context:
+            <span class="type">Context</span>, 
     
         layer:
-            <span class="type"><a onclick="window.parent.goTo('api/Layer/Layer.html','api/Layer/Layer')" title="Layer">Layer</a></span>
+            <span class="type">this</span>, 
     
-
-)
-        
-    </h3>
-
-    
-        
-            <div class="description">
-                <p>Attach another layer to this one. Layers attached to a GeometryLayer will
-be available in <code>geometryLayer.attachedLayers</code>.</p>
-            </div>
-        
-    
-
-    
-
-    
-        <h4>Parameters</h4>
-        
-
-<ul class="params">
-    
-    <li>
-        <code>layer</code>
-        
-        
-            &mdash; <span><p>The layer to attach, that must have an <code>update</code>
-method.</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
-
-    
-        
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="method">
-    <h3>
-        <span class="method-name">delete</span>
-        (
-
-
-    
-    
-        clearCache:
-            <span class="type">boolean</span>
-    
-
-)
-        
-    </h3>
-
-    
-        
-            <div class="description">
-                <p>All layer's 3D objects are removed from the scene and disposed from the video device.</p>
-            </div>
-        
-    
-
-    
-
-    
-        <h4>Parameters</h4>
-        
-
-<ul class="params">
-    
-    <li>
-        <code>clearCache</code>
-        (optional)
-        
-            &mdash; <span><p>Whether to clear the layer cache or not</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
-
-    
-        
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="method">
-    <h3>
-        <span class="method-name">detach</span>
-        (
-
-
-    
-    
-        layer:
-            <span class="type"><a onclick="window.parent.goTo('api/Layer/Layer.html','api/Layer/Layer')" title="Layer">Layer</a></span>
+        distanceToCamera:
+            <span class="type">number</span>
     
 
 )
         :
             
-                <span class="type">boolean</span>
+                <span class="type">void</span>
 
             
         
@@ -498,8 +142,11 @@ method.</p></span>
     
         
             <div class="description">
-                <p>Detach a layer attached to this one. See attach to learn how to
-attach a layer.</p>
+                <p>Load the data of a node.
+Send a promise to get the data (if not already sent)
+and add the result to the node when resolve.
+Check the visiblility of children to see if the need to be updated
+as well.</p>
             </div>
         
     
@@ -507,7 +154,7 @@ attach a layer.</p>
     
                 <h4>Returns</h4>
                 
-                    <p>Confirmation of the detachment of the layer.</p>
+                    <p>The child nodes to update or [].</p>
                 
 
     
@@ -517,10 +164,40 @@ attach a layer.</p>
 <ul class="params">
     
     <li>
+        <code>elt</code>
+        
+        
+            &mdash; <span><p>The element (node) to load data.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>context</code>
+        
+        
+            &mdash; <span><p>The context.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
         <code>layer</code>
         
         
-            &mdash; <span><p>The layer to detach.</p></span>
+            &mdash; <span><p>The layer on wich the node is attach.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>distanceToCamera</code>
+        
+        
+            &mdash; <span><p>The distance between the camera and the node.</p></span>
         
 
         
@@ -541,29 +218,26 @@ attach a layer.</p>
 
 <div class="method">
     <h3>
-        <span class="method-name">pickObjectsAt</span>
+        <span class="method-name">update</span>
         (
 
 
     
     
-        view:
-            <span class="type"><a onclick="window.parent.goTo('api/View/View.html','api/View/View')" title="View">View</a></span>, 
+        context:
+            <span class="type">Context</span>, 
     
-        coordinates:
-            <span class="type">Object</span>, 
+        layer:
+            <span class="type">this</span>, 
     
-        radius:
-            <span class="type">number</span>, 
-    
-        target:
-            <span class="type">Array</span>
+        root:
+            <span class="type">PointCloudNode</span>
     
 
 )
         :
             
-                <span class="type">Array</span>
+                <span class="type">Array.&lt;PointCloudNode></span>
 
             
         
@@ -572,7 +246,8 @@ attach a layer.</p>
     
         
             <div class="description">
-                <p>Picking method for this layer.</p>
+                <p>Check if the node need to be rendered. In that case it call the
+node.loadData() on it.</p>
             </div>
         
     
@@ -580,8 +255,7 @@ attach a layer.</p>
     
                 <h4>Returns</h4>
                 
-                    <p>An array containing all targets picked under the
-specified coordinates.</p>
+                    <p>The child nodes to update or [] if there is none.</p>
                 
 
     
@@ -591,41 +265,30 @@ specified coordinates.</p>
 <ul class="params">
     
     <li>
-        <code>view</code>
+        <code>context</code>
         
         
-            &mdash; <span><p>The view instance.</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>coordinates</code>
-        
-        
-            &mdash; <span><p>The coordinates to pick in the view. It
-should have at least <code>x</code> and <code>y</code> properties.</p></span>
+            &mdash; <span><p>The context.</p></span>
         
 
         
     </li>
     
     <li>
-        <code>radius</code>
+        <code>layer</code>
         
         
-            &mdash; <span><p>Radius of the picking circle.</p></span>
+            &mdash; <span><p>The layer on wich the node is attach.</p></span>
         
 
         
     </li>
     
     <li>
-        <code>target</code>
+        <code>root</code>
         
         
-            &mdash; <span><p>target to push result.</p></span>
+            &mdash; <span><p>The element (node) to render.</p></span>
         
 
         
@@ -648,36 +311,14 @@ should have at least <code>x</code> and <code>y</code> properties.</p></span>
 
     
 
-    
-        <hr class="title-divider"/>
-        <h2>Events</h2>
-        
-            
-
-<div class="event">
-    <h3>
-        <span class="event-name">opacity-property-changed</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fires when the opacity of the layer has changed.</p>
-        </div>
-    
-
-    
-</div>
-
-            
-        
     
 
 
 
         <hr class="title-divider"/>
         <h2>Source</h2>
-        <a target="_blank" href="https://github.com/itowns/itowns/blob/master/packages/Main/src/Layer/PointCloudLayer.js">
-            packages/Main/src/Layer/PointCloudLayer.js
+        <a target="_blank" href="https://github.com/itowns/itowns/blob/master/packages/Main/src/Layer/PointCloudLayer.ts">
+            packages/Main/src/Layer/PointCloudLayer.ts
         </a>
 
 

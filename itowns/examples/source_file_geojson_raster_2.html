@@ -12,8 +12,8 @@
                 "LoadingScreen": "./jsm/GUI/LoadingScreen.js",
                 "FeatureToolTip": "./jsm/plugins/FeatureToolTip.js",
                 "itowns_widgets": "../dist/itowns_widgets.js",
-                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+                "three": "https://unpkg.com/three@0.182.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.182.0/examples/jsm/"
             }
         }
         </script>
@@ -34,6 +34,9 @@
             import * as debug from 'debug';
             import * as itowns_widgets from 'itowns_widgets';
             import FeatureToolTip from 'FeatureToolTip';
+
+            window.itowns = itowns;
+            window.THREE = THREE;
 
             // # Orthographic viewer with one geojson layer and a TMS background layer
 
@@ -61,6 +64,7 @@
                     maxResolution: 0.005  // a pixel shall not represent a metric size smaller than 5 mm
                 },
             });
+            window.view = view;
 
             var menuGlobe = new GuiTools('menuDiv', view, 300);
 
@@ -71,7 +75,7 @@
             // -> TMS imagery source
             var opensmSource = new itowns.TMSSource({
                 isInverted: true,
-                url: 'https://tile.openstreetmap.org/${z}/${x}/${y}.png',
+                url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                 networkOptions: { crossOrigin: 'anonymous' },
                 extent,
                 crs: 'EPSG:3857',
@@ -130,12 +134,9 @@
             view.addLayer(earthquakeLayer).then(FeatureToolTip.addLayer);
 
             // Request redraw
-            view.notifyChange(true);
+            view.notifyChange();
 
             debug.createTileDebugUI(menuGlobe.gui, view);
-            window.view = view;
-            window.itowns = itowns;
-            window.THREE = THREE;
 
         </script>
     </body>

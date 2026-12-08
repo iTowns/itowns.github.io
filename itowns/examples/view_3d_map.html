@@ -14,8 +14,8 @@
                 "GuiTools": "./jsm/GUI/GuiTools.js",
                 "LoadingScreen": "./jsm/GUI/LoadingScreen.js",
                 "itowns_widgets": "../dist/itowns_widgets.js",
-                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+                "three": "https://unpkg.com/three@0.182.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.182.0/examples/jsm/"
             }
         }
         </script>
@@ -36,6 +36,9 @@
             import * as debug from 'debug';
             import * as itowns_widgets from 'itowns_widgets';
 
+            window.itowns = itowns;
+            window.THREE = THREE;
+
             // ---------- CREATE A GlobeView FOR SUPPORTING DATA VISUALIZATION : ----------
 
             // Define camera initial position
@@ -48,7 +51,11 @@
             const viewerDiv = document.getElementById('viewerDiv');
 
             // Create a GlobeView
-            const view = new itowns.GlobeView(viewerDiv, placement);
+            const view = new itowns.GlobeView(viewerDiv, placement, {
+                realisticLighting: false,
+            });
+
+            window.view = view;
 
             // Setup loading screen and debug menu
             setupLoadingScreen(viewerDiv, view);
@@ -60,12 +67,15 @@
 
             // Add one imagery layer to the scene. This layer's properties are defined in a json file, but it could be
             // defined as a plain js object. See `Layer` documentation for more info.
-            itowns.Fetcher.json('./layers/JSONLayers/Ortho.json').then(function _(config) {
-                config.source = new itowns.WMTSSource(config.source);
-                view.addLayer(
-                    new itowns.ColorLayer('Ortho', config),
-                ).then(debugMenu.addLayerGUI.bind(debugMenu));
-            });
+            const [orthoConfig, ignMntHighResConfig, worldDtmConfig] = await Promise.all([
+                itowns.Fetcher.json('./layers/JSONLayers/Ortho.json'),
+                itowns.Fetcher.json('./layers/JSONLayers/IGN_MNT_HIGHRES.json'),
+                itowns.Fetcher.json('./layers/JSONLayers/WORLD_DTM.json'),
+            ]);
+            orthoConfig.source = new itowns.WMTSSource(orthoConfig.source);
+            view.addLayer(
+                new itowns.ColorLayer('Ortho', orthoConfig),
+            ).then(debugMenu.addLayerGUI.bind(debugMenu));
 
 
 
@@ -79,8 +89,8 @@
                     new itowns.ElevationLayer(config.id, config),
                 ).then(debugMenu.addLayerGUI.bind(debugMenu));
             }
-            itowns.Fetcher.json('./layers/JSONLayers/IGN_MNT_HIGHRES.json').then(addElevationLayerFromConfig);
-            itowns.Fetcher.json('./layers/JSONLayers/WORLD_DTM.json').then(addElevationLayerFromConfig);
+            addElevationLayerFromConfig(ignMntHighResConfig);
+            addElevationLayerFromConfig(worldDtmConfig);
 
 
             // ---------- ADD SOME WIDGETS : ----------
@@ -140,28 +150,10 @@
                 position: 'top-right',
             });
 
-
-
-            // ---------- DISPLAY ATMOSPHERIC LIGHTING : ----------
-
-            const atmosphere = view.getLayerById('atmosphere');
-            atmosphere.setRealisticOn(!view.isDebugMode);
-
-
-
             // ---------- DEBUG TOOLS : ----------
-
-            // Toggle atmospheric lighting on/off.
-            const cRL = debugMenu.addGUI('RealisticLighting', !view.isDebugMode, function (v) {
-                atmosphere.setRealisticOn(v);
-                view.notifyChange(atmosphere);
-            });
-
+            const cRL = debug.createRealisticLightingDebugUI(debugMenu.gui, view);
             debug.createTileDebugUI(debugMenu.gui, view);
 
-            window.view = view;
-            window.itowns = itowns;
-            window.THREE = THREE;
             window.debugMenu = debugMenu;
             window.cRL = cRL;
             window.minimap = minimap;

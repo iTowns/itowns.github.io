@@ -7,15 +7,20 @@
             "imports": {
                 "itowns": "../dist/itowns.js",
                 "debug": "../dist/debug.js",
-                "dat": "https://unpkg.com/dat.gui@0.7.9/build/dat.gui.module.js",
-                "GuiTools": "./jsm/GUI/GuiTools.js",
+                "lil": "https://unpkg.com/lil-gui@0.19.2/dist/lil-gui.esm.min.js",
                 "LoadingScreen": "./jsm/GUI/LoadingScreen.js",
                 "itowns_widgets": "../dist/itowns_widgets.js",
-                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+                "three": "https://unpkg.com/three@0.182.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.182.0/examples/jsm/"
             }
         }
         </script>
+
+        <style type="text/css">
+            .lil-gui {
+                left: 15px;
+            }
+        </style>
 
         <meta charset="UTF-8">
         <link rel="stylesheet" type="text/css" href="css/example.css">
@@ -32,12 +37,15 @@
         </div>
         <script type="module">
 
-            import GuiTools from 'GuiTools';
+            import lil from 'lil';
             import setupLoadingScreen from 'LoadingScreen';
             import * as THREE from 'three';
             import * as itowns from 'itowns';
             import * as debug from 'debug';
             import * as itowns_widgets from 'itowns_widgets';
+
+            window.itowns = itowns;
+            window.THREE = THREE;
 
             // Define crs projection that we will use (taken from https://epsg.io/3946, Proj4js section)
             itowns.CRS.defs('EPSG:3946', '+proj=lcc +lat_1=45.25 +lat_2=46.75 +lat_0=46 +lon_0=3 +x_0=1700000 +y_0=5200000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs');
@@ -59,26 +67,30 @@
 
             // Instanciate iTowns GlobeView*
             var view = new itowns.GlobeView(viewerDiv, placement);
+            window.view = view;
             setupLoadingScreen(viewerDiv, view);
 
             // Add one imagery layer to the scene
             // This layer is defined in a json file but it could be defined as a plain js
             // object. See Layer* for more info.
-            itowns.Fetcher.json('./layers/JSONLayers/Ortho.json').then(function _(config) {
-                config.source = new itowns.WMTSSource(config.source);
-                var layer = new itowns.ColorLayer('Ortho', config);
-                view.addLayer(layer).then(menuGlobe.addLayerGUI.bind(menuGlobe));
-            });
+            const [orthoConfig, ignMntHighResConfig, worldDtmConfig] = await Promise.all([
+                itowns.Fetcher.json('./layers/JSONLayers/Ortho.json'),
+                itowns.Fetcher.json('./layers/JSONLayers/IGN_MNT_HIGHRES.json'),
+                itowns.Fetcher.json('./layers/JSONLayers/WORLD_DTM.json'),
+            ]);
+            orthoConfig.source = new itowns.WMTSSource(orthoConfig.source);
+            var orthoLayer = new itowns.ColorLayer('Ortho', orthoConfig);
+            view.addLayer(orthoLayer);
 
             // Add two elevation layers.
             // These will deform iTowns globe geometry to represent terrain elevation.
             function addElevationLayerFromConfig(config) {
                 config.source = new itowns.WMTSSource(config.source);
                 var layer = new itowns.ElevationLayer(config.id, config);
-                view.addLayer(layer).then(menuGlobe.addLayerGUI.bind(menuGlobe));
+                view.addLayer(layer);
             }
-            itowns.Fetcher.json('./layers/JSONLayers/IGN_MNT_HIGHRES.json').then(addElevationLayerFromConfig);
-            itowns.Fetcher.json('./layers/JSONLayers/WORLD_DTM.json').then(addElevationLayerFromConfig);
+            addElevationLayerFromConfig(ignMntHighResConfig);
+            addElevationLayerFromConfig(worldDtmConfig);
 
             var color = new THREE.Color();
             var tile;
@@ -147,18 +159,18 @@
 
             function colorBuildings(properties) {
                 if (properties.usage_1 === 'Résidentiel') {
-                    return color.set(0xFDFDFF);
+                    return '#FDFDFF';
                 } else if (properties.usage_1 === 'Annexe') {
-                    return color.set(0xC6C5B9);
+                    return '#C6C5B9';
                 } else if (properties.usage_1 === 'Commercial et services') {
-                    return color.set(0x62929E);
+                    return '#62929E';
                 } else if (properties.usage_1 === 'Religieux') {
-                    return color.set(0x393D3F);
+                    return '#393D3F';
                 } else if (properties.usage_1 === 'Sportif') {
-                    return color.set(0x546A7B);
+                    return '#546A7B';
                 }
 
-                return color.set(0x555555);
+                return '#555555';
             }
 
             function altitudeBuildings(properties) {
@@ -168,6 +180,10 @@
             function extrudeBuildings(properties) {
                 return properties.hauteur;
             }
+
+            var useFixedHeight = true;
+            var useFixedColor = true;
+            var extrudeLines = false;
 
             function acceptFeature(properties) {
                 return !!properties.hauteur;
@@ -218,25 +234,38 @@
                 filter: acceptFeature,
                 source: wfsBuildingSource,
                 zoom: { min: 14 },
-
-                style: {
-                    fill: {
-                        color: colorBuildings,
-                        base_altitude: altitudeBuildings,
-                        extrusion_height: extrudeBuildings,
-                    }
-                }
+                style: { fill: { base_altitude: altitudeBuildings } }
             });
             view.addLayer(wfsBuildingLayer);
 
-            var menuGlobe = new GuiTools('menuDiv', view);
+            var debugGui = new lil();
+
+            // Add buttons to toggle extrusion height and color
+            const extrusionToggle = {
+                toggleHeight: function () {
+                    useFixedHeight = !useFixedHeight;
+                    wfsBuildingLayer.style.fill.extrusion_height = useFixedHeight ? 8 : extrudeBuildings;
+                    view.notifyChange(wfsBuildingLayer);
+                },
+                toggleColor: function () {
+                    useFixedColor = !useFixedColor;
+                    wfsBuildingLayer.style.fill.color = useFixedColor ? '#00cc00' : colorBuildings;
+                    view.notifyChange(wfsBuildingLayer);
+                },
+                toggleLineExtrusion: function () {
+                    extrudeLines = !extrudeLines;
+                    lyonTclBusLayer.style.stroke.extrusion_radius = extrudeLines ? 3 : undefined;
+                    view.notifyChange(lyonTclBusLayer);
+                },
+            };
+
             // Listen for globe full initialisation event
-            view.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, function () {
+            view.addEventListener(itowns.VIEW_EVENTS.LAYERS_INITIALIZED, function () {
                 // eslint-disable-next-line no-console
                 console.info('Globe initialized');
             });
 
-            debug.createTileDebugUI(menuGlobe.gui, view);
+            debug.createTileDebugUI(debugGui, view);
 
             function picking(event) {
                 if(view.controls.isPaused) {
@@ -269,27 +298,43 @@
             for (var layer of view.getLayers()) {
                 if (layer.id === 'WFS Bus lines') {
                     layer.whenReady.then( function _(layer) {
-                        var gui = debug.GeometryDebug.createGeometryDebugUI(menuGlobe.gui, view, layer);
+                        var gui = debug.GeometryDebug.createGeometryDebugUI(debugGui, view, layer);
                         debug.GeometryDebug.addMaterialLineWidth(gui, view, layer, 1, 10);
+
+                        // Button to demonstrate line extrusion
+                        gui.add(extrusionToggle, 'toggleLineExtrusion').name('Toggle Extrusion');
+                        extrusionToggle.toggleLineExtrusion();
+
+                        gui.close();
                     });
                 }
                 if (layer.id === 'WFS Building') {
                     layer.whenReady.then( function _(layer) {
-                        var gui = debug.GeometryDebug.createGeometryDebugUI(menuGlobe.gui, view, layer);
+                        var gui = debug.GeometryDebug.createGeometryDebugUI(debugGui, view, layer);
                         debug.GeometryDebug.addWireFrameCheckbox(gui, view, layer);
+
+                        // Buttons to demonstrate style changes after initialization
+                        gui.add(extrusionToggle, 'toggleHeight').name('Toggle Extrusion (Property/8)');
+                        gui.add(extrusionToggle, 'toggleColor').name('Toggle Color');
+                        extrusionToggle.toggleHeight();
+                        extrusionToggle.toggleColor();
+
                         window.addEventListener('mousemove', picking, false);
+                        gui.close();
                     });
                 }
                 if (layer.id === 'WFS Route points') {
                     layer.whenReady.then( function _(layer) {
-                        var gui = debug.GeometryDebug.createGeometryDebugUI(menuGlobe.gui, view, layer);
+                        var gui = debug.GeometryDebug.createGeometryDebugUI(debugGui, view, layer);
                         debug.GeometryDebug.addMaterialSize(gui, view, layer, 1, 200);
+                        gui.close();
                     });
                 }
             }
-            window.view = view;
-            window.itowns = itowns;
-            window.THREE = THREE;
+
+            // Close all GUI folders on start
+            debugGui.foldersRecursive().forEach(folder => folder.close());
+
 
         </script>
     </body>

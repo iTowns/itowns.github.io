@@ -47,7 +47,7 @@
             <span class="type">HTMLDivElement</span>, 
     
         placement:
-            <span class="type">CameraTransformOptions|Extent</span>, 
+            <span class="type">CameraTransformOptions|<a onclick="window.parent.goTo('api/Geographic/Extent.html','api/Geographic/Extent')" title="Extent">Extent</a></span>, 
     
         options:
             <span class="type">object</span>
@@ -115,7 +115,7 @@ in the DOM.</p></span>
         (optional)
         
             &mdash; <span><p>WebXR configuration - its presence alone
-enable WebXR to switch on VR visualization. (optional).</p></span>
+enable WebXR to switch on VR visualization.</p></span>
         
 
         
@@ -127,7 +127,7 @@ enable WebXR to switch on VR visualization. (optional).</p></span>
         <code>options.webXR.callback</code>
         (optional)
         
-            &mdash; <span><p>WebXR rendering callback (optional).</p></span>
+            &mdash; <span><p>WebXR rendering callback.</p></span>
         
 
         
@@ -137,13 +137,95 @@ enable WebXR to switch on VR visualization. (optional).</p></span>
         <code>options.webXR.controllers</code>
         (optional)
         
-            &mdash; <span><p>Enable the webXR controllers handling (optional).</p></span>
+            &mdash; <span><p>Enable the webXR controllers handling.</p></span>
         
 
         
     </li>
     
 </ul>
+
+        
+    </li>
+    
+    <li>
+        <code>options.dynamicCameraNearFar</code>
+        (default: <code>true</code>)
+        
+        
+            &mdash; <span><p>The camera's near and far are automatically adjusted.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>options.farFactor</code>
+        (default: <code>0.3</code>)
+        
+        
+            &mdash; <span><p>Controls the far plane distance at low altitudes.
+Value between 0 and 1. Lower values reduce far distance near the ground. At higher altitudes,
+far distance transitions to full horizon distance.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>options.maxFarAltitude</code>
+        (default: <code>80000</code>)
+        
+        
+            &mdash; <span><p>the altitude at which the horizon is fully visible (meters).</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>options.minFarDistance</code>
+        (default: <code>10000</code>)
+        
+        
+            &mdash; <span><p>the minimum horizon distance (meters).</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>options.realisticLighting</code>
+        (optional)
+        
+            &mdash; <span><p>Enable realistic lighting.
+It can later be switched by setting this.realisticLighting to true/false.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>options.forceDaytime</code>
+        (default: <code>true</code>)
+        
+        
+            &mdash; <span><p>Keep the sun above the horizon
+at the camera position regardless of the view date.
+It can later be switched by setting <code>this.sunLightLayer.forceDaytime</code>.
+The sun light can be toggled with <code>this.sunLightLayer.visible</code>.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>options.shadows</code>
+        (optional)
+        
+            &mdash; <span><p>Enable shadow map rendering. Can be toggled
+later via <code>this.shadows</code>.</p></span>
+        
 
         
     </li>
@@ -200,7 +282,7 @@ var view = new itowns.GlobeView(viewerDiv, placement);</code></pre>
     
     
         when:
-            <span class="type">String</span>, 
+            <span class="type">string</span>, 
     
         frameRequester:
             <span class="type">FrameRequester</span>
@@ -321,6 +403,47 @@ If you want add a unattached layer use <code>View#addLayer</code> parent method.
     </li>
     
 </ul>
+
+    
+
+    
+        
+    
+</div>
+
+            <hr/>
+        
+            
+
+<div class="method">
+    <h3>
+        <span class="method-name">computeHorizonScaleFactor</span>
+        (
+
+
+)
+        :
+            
+                <span class="type">number</span>
+
+            
+        
+    </h3>
+
+    
+        
+            <div class="description">
+                <p>This factor scales down the visible horizon at low altitudes based on farFactor and maxFarAltitude.
+farFactor sets its minimum at sea level and maxFarAltitude the altitude at which the horizon is fully visible.</p>
+            </div>
+        
+    
+
+    
+                <h4>Returns</h4>
+                
+                    <p>Scale factor between farFactor and 1</p>
+                
 
     
 
@@ -576,10 +699,10 @@ If the event is neither a <code>MouseEvent</code> nor a <code>TouchEvent</code>,
     
     
         when:
-            <span class="type">String</span>, 
+            <span class="type">string</span>, 
     
         dt:
-            <span class="type">Number</span>, 
+            <span class="type">number</span>, 
     
         updateLoopRestarted:
             <span class="type">boolean</span>, 
@@ -735,7 +858,7 @@ distance at. By default this is the middle of the screen.</p></span>
     
     
         layerId:
-            <span class="type">String</span>
+            <span class="type">string</span>
     
 
 )
@@ -961,7 +1084,7 @@ projected distance at. By default, this is the middle of the screen.</p></span>
     
     
         mouse:
-            <span class="type">THREE.Vector2</span>, 
+            <span class="type">THREE.Vector2|null</span>, 
     
         target:
             <span class="type">THREE.Vector3</span>
@@ -1322,13 +1445,13 @@ non-interactive events (e.g: texture loaded)</p>
             <span class="type">THREE.Vector2|event</span>, 
     
         target:
-            <span class="type">Coordinates</span>
+            <span class="type"><a onclick="window.parent.goTo('api/Geographic/Coordinates.html','api/Geographic/Coordinates')" title="Coordinates">Coordinates</a></span>
     
 
 )
         :
             
-                <span class="type">Coordinates</span>
+                <span class="type"><a onclick="window.parent.goTo('api/Geographic/Coordinates.html','api/Geographic/Coordinates')" title="Coordinates">Coordinates</a></span>
 
             
         
@@ -1337,7 +1460,7 @@ non-interactive events (e.g: texture loaded)</p>
     
         
             <div class="description">
-                <p>Returns the world Coordinates of the terrain at given view coordinates.</p>
+                <p>Returns the world <a onclick="window.parent.goTo('api/Geographic/Coordinates.html','api/Geographic/Coordinates')" title="Coordinates">Coordinates</a> of the terrain at given view coordinates.</p>
             </div>
         
     
@@ -1345,7 +1468,7 @@ non-interactive events (e.g: texture loaded)</p>
     
                 <h4>Returns</h4>
                 
-                    <p>The world Coordinates of the terrain at the given view coordinates.</p>
+                    <p>The world <a onclick="window.parent.goTo('api/Geographic/Coordinates.html','api/Geographic/Coordinates')" title="Coordinates">Coordinates</a> of the terrain at the given view coordinates.</p>
                 
 
     
@@ -1371,8 +1494,8 @@ will be defaulted to the view's center coordinates.</p></span>
         <code>target</code>
         (optional)
         
-            &mdash; <span><p>The result will be copied into this Coordinates. If not
-specified, a new Coordinates instance will be created.</p></span>
+            &mdash; <span><p>The result will be copied into this <a onclick="window.parent.goTo('api/Geographic/Coordinates.html','api/Geographic/Coordinates')" title="Coordinates">Coordinates</a>. If not
+specified, a new <a onclick="window.parent.goTo('api/Geographic/Coordinates.html','api/Geographic/Coordinates')" title="Coordinates">Coordinates</a> instance will be created.</p></span>
         
 
         
@@ -1400,7 +1523,7 @@ specified, a new Coordinates instance will be created.</p></span>
     
     
         mouseOrEvt:
-            <span class="type">Object</span>, 
+            <span class="type">object</span>, 
     
         radius:
             <span class="type">number</span>, 
@@ -1412,7 +1535,7 @@ specified, a new Coordinates instance will be created.</p></span>
 )
         :
             
-                <span class="type">Object</span>
+                <span class="type">object</span>
 
             
         
@@ -1519,7 +1642,7 @@ view.pickFeaturesAt({ x, y }, 3, 'wfsBuilding', myLayer);</code></pre>
     
     
         mouseOrEvt:
-            <span class="type">Object</span>, 
+            <span class="type">object</span>, 
     
         radius:
             <span class="type">number</span>, 
@@ -1531,7 +1654,7 @@ view.pickFeaturesAt({ x, y }, 3, 'wfsBuilding', myLayer);</code></pre>
 )
         :
             
-                <span class="type">Array.&lt;Object></span>
+                <span class="type">Array.&lt;object></span>
 
             
         
@@ -1635,13 +1758,13 @@ view.pickObjectsAt({ x, y }, 3, 'wfsBuilding', myLayer)</code></pre>
             <span class="type">THREE.Vector2|event</span>, 
     
         target:
-            <span class="type">Coordinates</span>
+            <span class="type"><a onclick="window.parent.goTo('api/Geographic/Coordinates.html','api/Geographic/Coordinates')" title="Coordinates">Coordinates</a></span>
     
 
 )
         :
             
-                <span class="type">Coordinates</span>
+                <span class="type"><a onclick="window.parent.goTo('api/Geographic/Coordinates.html','api/Geographic/Coordinates')" title="Coordinates">Coordinates</a></span>
 
             
         
@@ -1650,7 +1773,7 @@ view.pickObjectsAt({ x, y }, 3, 'wfsBuilding', myLayer)</code></pre>
     
         
             <div class="description">
-                <p>Returns the world Coordinates of the terrain at given view coordinates.</p>
+                <p>Returns the world <a onclick="window.parent.goTo('api/Geographic/Coordinates.html','api/Geographic/Coordinates')" title="Coordinates">Coordinates</a> of the terrain at given view coordinates.</p>
             </div>
         
     
@@ -1658,7 +1781,7 @@ view.pickObjectsAt({ x, y }, 3, 'wfsBuilding', myLayer)</code></pre>
     
                 <h4>Returns</h4>
                 
-                    <p>The world Coordinates of the terrain at the given view coordinates in the
+                    <p>The world <a onclick="window.parent.goTo('api/Geographic/Coordinates.html','api/Geographic/Coordinates')" title="Coordinates">Coordinates</a> of the terrain at the given view coordinates in the
 coordinate reference system of the target or in the view referenceCrs if no target is specified.</p>
                 
 
@@ -1684,9 +1807,121 @@ it will be defaulted to the view's center coordinates.</p></span>
         <code>target</code>
         (optional)
         
-            &mdash; <span><p>The result will be copied into this Coordinates in the coordinate reference
-system of the given coordinate. If not specified, a new Coordinates instance will be created (in the
+            &mdash; <span><p>The result will be copied into this <a onclick="window.parent.goTo('api/Geographic/Coordinates.html','api/Geographic/Coordinates')" title="Coordinates">Coordinates</a> in the coordinate reference
+system of the given coordinate. If not specified, a new <a onclick="window.parent.goTo('api/Geographic/Coordinates.html','api/Geographic/Coordinates')" title="Coordinates">Coordinates</a> instance will be created (in the
 view referenceCrs).</p></span>
+        
+
+        
+    </li>
+    
+</ul>
+
+    
+
+    
+        
+    
+</div>
+
+            <hr/>
+        
+            
+
+<div class="method">
+    <h3>
+        <span class="method-name">readDepthBuffer</span>
+        (
+
+
+    
+    
+        x:
+            <span class="type">number</span>, 
+    
+        y:
+            <span class="type">number</span>, 
+    
+        width:
+            <span class="type">number</span>, 
+    
+        height:
+            <span class="type">number</span>, 
+    
+        buffer:
+            <span class="type">THREE.RenderTarget</span>
+    
+
+)
+        :
+            
+                <span class="type">THREE.RenderTarget</span>
+
+            
+        
+    </h3>
+
+    
+        
+    
+
+    
+                <h4>Returns</h4>
+                
+                    <p>The provided buffer or a newly created one, filled with the depth buffer data.</p>
+                
+
+    
+        <h4>Parameters</h4>
+        
+
+<ul class="params">
+    
+    <li>
+        <code>x</code>
+        
+        
+            &mdash; <span><p>Horizontal position in view coordinates.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>y</code>
+        
+        
+            &mdash; <span><p>Vertical position in view coordinates.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>width</code>
+        
+        
+            &mdash; <span><p>Width in pixels.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>height</code>
+        
+        
+            &mdash; <span><p>Height in pixels.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>buffer</code>
+        
+        
+            &mdash; <span><p>If null, a Uint8 buffer is created matching the previous params.</p></span>
         
 
         
@@ -1776,7 +2011,7 @@ view referenceCrs).</p></span>
     
     
         when:
-            <span class="type">String</span>, 
+            <span class="type">string</span>, 
     
         frameRequester:
             <span class="type">FrameRequester</span>
@@ -2080,44 +2315,6 @@ the viewer with. By default it is the <code>clientHeight</code> of the <code>vie
 
 <div class="event">
     <h3>
-        <span class="event-name">dblclick-right</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fired on current view's domElement when double right-clicking it. Copies all properties of the second right-click
-MouseEvent (such as cursor position).</p>
-        </div>
-    
-
-    
-        <h4>Properties</h4>
-        
-        
-
-<ul class="params">
-    
-    <li>
-        <code>type: <span class="type">string</span></code>
-        
-        
-            &mdash; <span><p>dblclick-right</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="event">
-    <h3>
         <span class="event-name">initialized</span>
     </h3>
 
@@ -2135,10 +2332,10 @@ MouseEvent (such as cursor position).</p>
 <ul class="params">
     
     <li>
-        <code>target: <span class="type">view</span></code>
+        <code>target: <span class="type"><a onclick="window.parent.goTo('api/View/View.html','api/View/View')" title="View">View</a></span></code>
         
         
-            &mdash; <span><p>dispatched on view</p></span>
+            &mdash; <span><p>the view that dispatched the event</p></span>
         
 
         
@@ -2149,329 +2346,6 @@ MouseEvent (such as cursor position).</p>
         
         
             &mdash; <span><p>initialized</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="event">
-    <h3>
-        <span class="event-name">layer-added</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fires when a layer is added</p>
-        </div>
-    
-
-    
-        <h4>Properties</h4>
-        
-        
-
-<ul class="params">
-    
-    <li>
-        <code>layerId: <span class="type">string</span></code>
-        
-        
-            &mdash; <span><p>the id of the layer</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>target: <span class="type">view</span></code>
-        
-        
-            &mdash; <span><p>dispatched on view</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>type: <span class="type">string</span></code>
-        
-        
-            &mdash; <span><p>layers-added</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="event">
-    <h3>
-        <span class="event-name">layer-removed</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fires when a layer is removed</p>
-        </div>
-    
-
-    
-        <h4>Properties</h4>
-        
-        
-
-<ul class="params">
-    
-    <li>
-        <code>layerId: <span class="type">string</span></code>
-        
-        
-            &mdash; <span><p>the id of the layer</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>target: <span class="type">view</span></code>
-        
-        
-            &mdash; <span><p>dispatched on view</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>type: <span class="type">string</span></code>
-        
-        
-            &mdash; <span><p>layers-added</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="event">
-    <h3>
-        <span class="event-name">layers-initialized</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fires when all the layers of the view are considered initialized.
-Initialized in this context means: all layers are ready to be
-displayed (no pending network access, no visual improvement to be
-expected, ...).
-If you add new layers, the event will be fired again when all
-layers are ready.</p>
-        </div>
-    
-
-    
-        <h4>Properties</h4>
-        
-        
-
-<ul class="params">
-    
-    <li>
-        <code>type: <span class="type">string</span></code>
-        
-        
-            &mdash; <span><p>layers-initialized</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-    
-</div>
-
-            <hr/>
-        
-            
-
-<div class="event">
-    <h3>
-        <span class="event-name">layers-order-changed</span>
-    </h3>
-
-    
-        <div class="description">
-            <p>Fires when the layers oder has changed</p>
-        </div>
-    
-
-    
-        <h4>Properties</h4>
-        
-        
-
-<ul class="params">
-    
-    <li>
-        <code>new: <span class="type">object</span></code>
-        
-        
-
-        
-            
-
-<ul class="params">
-    
-    <li>
-        <code>new.sequence: <span class="type">array</span></code>
-        
-        
-
-        
-            
-
-<ul class="params">
-    
-    <li>
-        <code>new.sequence.0: <span class="type">number</span></code>
-        
-        
-            &mdash; <span><p>the new layer at position 0</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>new.sequence.1: <span class="type">number</span></code>
-        
-        
-            &mdash; <span><p>the new layer at position 1</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>new.sequence.2: <span class="type">number</span></code>
-        
-        
-            &mdash; <span><p>the new layer at position 2</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-        
-    </li>
-    
-</ul>
-
-        
-    </li>
-    
-    <li>
-        <code>previous: <span class="type">object</span></code>
-        
-        
-
-        
-            
-
-<ul class="params">
-    
-    <li>
-        <code>previous.sequence: <span class="type">array</span></code>
-        
-        
-
-        
-            
-
-<ul class="params">
-    
-    <li>
-        <code>previous.sequence.0: <span class="type">number</span></code>
-        
-        
-            &mdash; <span><p>the previous layer at position 0</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>previous.sequence.1: <span class="type">number</span></code>
-        
-        
-            &mdash; <span><p>the previous layer at position 1</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>previous.sequence.2: <span class="type">number</span></code>
-        
-        
-            &mdash; <span><p>the previous layer at position 2</p></span>
-        
-
-        
-    </li>
-    
-</ul>
-
-        
-    </li>
-    
-</ul>
-
-        
-    </li>
-    
-    <li>
-        <code>target: <span class="type">view</span></code>
-        
-        
-            &mdash; <span><p>dispatched on view</p></span>
-        
-
-        
-    </li>
-    
-    <li>
-        <code>type: <span class="type">string</span></code>
-        
-        
-            &mdash; <span><p>layers-order-changed</p></span>
         
 
         

@@ -25,8 +25,9 @@
     </h1>
 
     
-        <div class="description"><p>A TileMesh is a THREE.Mesh with a geometricError and an OBB
-The objectId property of the material is the with the id of the TileMesh</p></div>
+        <div class="description"><p>A TileMesh is a THREE.Mesh with a geometricError and an OBB.
+The objectId property of the layered material is assigned to the id of the
+TileMesh.</p></div>
     
 
     
@@ -46,13 +47,13 @@ The objectId property of the material is the with the id of the TileMesh</p></di
             <span class="type">TileGeometry</span>, 
     
         material:
-            <span class="type">THREE.Material</span>, 
+            <span class="type">LayeredMaterial</span>, 
     
         layer:
-            <span class="type"><a onclick="window.parent.goTo('api/Layer/Layer.html','api/Layer/Layer')" title="Layer">Layer</a></span>, 
+            <span class="type">TileLayerLike</span>, 
     
         extent:
-            <span class="type">Extent</span>, 
+            <span class="type"><a onclick="window.parent.goTo('api/Geographic/Extent.html','api/Geographic/Extent')" title="Extent">Extent</a></span>, 
     
         level:
             <span class="type">number</span>
@@ -76,7 +77,7 @@ The objectId property of the material is the with the id of the TileMesh</p></di
         <code>geometry</code>
         
         
-            &mdash; <span><p>the tile geometry</p></span>
+            &mdash; <span><p>The tile geometry</p></span>
         
 
         
@@ -86,7 +87,7 @@ The objectId property of the material is the with the id of the TileMesh</p></di
         <code>material</code>
         
         
-            &mdash; <span><p>a THREE.Material compatible with THREE.Mesh</p></span>
+            &mdash; <span><p>A THREE.Material compatible with THREE.Mesh</p></span>
         
 
         
@@ -96,7 +97,7 @@ The objectId property of the material is the with the id of the TileMesh</p></di
         <code>layer</code>
         
         
-            &mdash; <span><p>the layer the tile is added to</p></span>
+            &mdash; <span><p>The layer the tile is added to</p></span>
         
 
         
@@ -106,7 +107,7 @@ The objectId property of the material is the with the id of the TileMesh</p></di
         <code>extent</code>
         
         
-            &mdash; <span><p>the tile extent</p></span>
+            &mdash; <span><p>The tile extent</p></span>
         
 
         
@@ -114,9 +115,9 @@ The objectId property of the material is the with the id of the TileMesh</p></di
     
     <li>
         <code>level</code>
+        (optional)
         
-        
-            &mdash; <span><p>the tile level (default = 0)</p></span>
+            &mdash; <span><p>The tile level (default = 0)</p></span>
         
 
         
@@ -156,7 +157,7 @@ The objectId property of the material is the with the id of the TileMesh</p></di
 )
         :
             
-                <span class="type"><a onclick="window.parent.goTo('api/Base/TileMesh.html','api/Base/TileMesh')" title="TileMesh">TileMesh</a></span>
+                <span class="type"><a onclick="window.parent.goTo('api/Base/TileMesh.html','api/Base/TileMesh')" title="TileMesh">TileMesh</a>|undefined</span>
 
             
         
@@ -165,7 +166,7 @@ The objectId property of the material is the with the id of the TileMesh</p></di
     
         
             <div class="description">
-                <p>Search for a common ancestor between this tile and another one. It goes
+                <p>Finds the common ancestor between this tile and another one. It goes
 through parents on each side until one is found.</p>
             </div>
         
@@ -174,7 +175,8 @@ through parents on each side until one is found.</p>
     
                 <h4>Returns</h4>
                 
-                    <p>the resulting common ancestor</p>
+                    <p>The common ancestor between those two tiles, or undefined if
+not found</p>
                 
 
     
@@ -186,6 +188,8 @@ through parents on each side until one is found.</p>
     <li>
         <code>tile</code>
         
+        
+            &mdash; <span><p>The tile to find common ancestor with</p></span>
         
 
         
@@ -223,7 +227,8 @@ through parents on each side until one is found.</p>
     
         
             <div class="description">
-                <p>An optional callback that is executed immediately before a 3D object is rendered.</p>
+                <p>An optional callback that is executed immediately before a 3D object
+is rendered.</p>
             </div>
         
     
@@ -278,8 +283,8 @@ through parents on each side until one is found.</p>
     
         
             <div class="description">
-                <p>If specified, update the min and max elevation of the OBB
-and updates accordingly the bounding sphere and the geometric error</p>
+                <p>If specified, updates the min and max elevation of the OBB
+and updates accordingly the bounding sphere and the geometric error.</p>
             </div>
         
     
@@ -296,6 +301,8 @@ and updates accordingly the bounding sphere and the geometric error</p>
         <code>elevation</code>
         
         
+            &mdash; <span><p>Elevation parameters</p></span>
+        
 
         
             
@@ -306,6 +313,8 @@ and updates accordingly the bounding sphere and the geometric error</p>
         <code>elevation.min</code>
         (optional)
         
+            &mdash; <span><p>The minimum elevation</p></span>
+        
 
         
     </li>
@@ -314,6 +323,8 @@ and updates accordingly the bounding sphere and the geometric error</p>
         <code>elevation.max</code>
         (optional)
         
+            &mdash; <span><p>The maximum elevation</p></span>
+        
 
         
     </li>
@@ -321,6 +332,18 @@ and updates accordingly the bounding sphere and the geometric error</p>
     <li>
         <code>elevation.scale</code>
         (optional)
+        
+            &mdash; <span><p>The scale of the elevation</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>elevation.geoidHeight</code>
+        (optional)
+        
+            &mdash; <span><p>The geoid height</p></span>
         
 
         
@@ -354,8 +377,8 @@ and updates accordingly the bounding sphere and the geometric error</p>
 
         <hr class="title-divider"/>
         <h2>Source</h2>
-        <a target="_blank" href="https://github.com/itowns/itowns/blob/master/packages/Main/src/Core/TileMesh.js">
-            packages/Main/src/Core/TileMesh.js
+        <a target="_blank" href="https://github.com/itowns/itowns/blob/master/packages/Main/src/Core/TileMesh.ts">
+            packages/Main/src/Core/TileMesh.ts
         </a>
 
 

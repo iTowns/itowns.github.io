@@ -57,7 +57,7 @@ displayed in iTowns. It uses the
             <span class="type">ArrayBuffer</span>, 
     
         options:
-            <span class="type">Object</span>
+            <span class="type">object</span>
     
 
 )
@@ -103,17 +103,7 @@ header of the file is contained in <code>userData</code>.</p>
     
     <li>
         <code>options</code>
-        (optional)
         
-
-        
-            
-
-<ul class="params">
-    
-    <li>
-        <code>options.in</code>
-        (optional)
         
             &mdash; <span><p>Options to give to the parser.</p></span>
         
@@ -124,10 +114,67 @@ header of the file is contained in <code>userData</code>.</p>
 <ul class="params">
     
     <li>
-        <code>options.in.colorDepth</code>
+        <code>options.in</code>
+        
+        
+
+        
+            
+
+<ul class="params">
+    
+    <li>
+        <code>options.in.source</code>
+        
+        
+            &mdash; <span><p>source information</p></span>
+        
+
+        
+            
+
+<ul class="params">
+    
+    <li>
+        <code>options.in.source.crs</code>
+        
+        
+            &mdash; <span><p>crs of the source</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>options.in.source.colorDepth</code>
         (optional)
         
-            &mdash; <span><p>Color depth (in bits).
+            &mdash; <span><p>Color depth (in bits).</p></span>
+        
+
+        
+    </li>
+    
+</ul>
+
+        
+    </li>
+    
+    <li>
+        <code>options.in.clampOBB</code>
+        
+        
+            &mdash; <span><p>OBB of the data.</p></span>
+        
+
+        
+    </li>
+    
+    <li>
+        <code>options.in.crs</code>
+        
+        
+            &mdash; <span><p>Crs of the view.
 Defaults to 8 bits for LAS 1.2 and 16 bits for later versions
 (as mandatory by the specification)</p></span>
         
@@ -170,7 +217,7 @@ Defaults to 8 bits for LAS 1.2 and 16 bits for later versions
             <span class="type">ArrayBuffer</span>, 
     
         options:
-            <span class="type">Object</span>
+            <span class="type">object</span>
     
 
 )
@@ -237,7 +284,7 @@ Defaults to 8 bits for LAS 1.2 and 16 bits for later versions
 <ul class="params">
     
     <li>
-        <code>options.in.pointCount</code>
+        <code>options.in.numPoints</code>
         
         
             &mdash; <span><p>Number of points encoded in this
@@ -248,7 +295,19 @@ data chunk.</p></span>
     </li>
     
     <li>
-        <code>options.in.header</code>
+        <code>options.in.source</code>
+        
+        
+            &mdash; <span><p>Source information.</p></span>
+        
+
+        
+            
+
+<ul class="params">
+    
+    <li>
+        <code>options.in.source.header</code>
         
         
             &mdash; <span><p>Partial LAS file header.</p></span>
@@ -260,22 +319,22 @@ data chunk.</p></span>
 <ul class="params">
     
     <li>
-        <code>options.in.header.pointDataRecordFormat</code>
+        <code>options.in.source.header.pointDataRecordFormat</code>
         
         
-            &mdash; <span><p>Type of Point
-Data Record contained in the LAS file.</p></span>
+            &mdash; <span><p>Type of
+Point Data Record contained in the LAS file.</p></span>
         
 
         
     </li>
     
     <li>
-        <code>options.in.header.pointDataRecordLength</code>
+        <code>options.in.source.header.pointDataRecordLength</code>
         
         
-            &mdash; <span><p>Size (in bytes)
-of the Point Data Record.</p></span>
+            &mdash; <span><p>Size
+(in bytes) of the Point Data Record.</p></span>
         
 
         
@@ -286,17 +345,17 @@ of the Point Data Record.</p></span>
         
     </li>
     
-</ul>
-
-        
-    </li>
-    
     <li>
-        <code>options.eb</code>
+        <code>options.in.source.eb</code>
         (optional)
         
             &mdash; <span><p>Extra bytes LAS VLRs headers.</p></span>
         
+
+        
+    </li>
+    
+</ul>
 
         
     </li>
@@ -309,6 +368,11 @@ of the Point Data Record.</p></span>
 Defaults to 8 bits for LAS 1.2 and 16 bits for later versions
 (as mandatory by the specification)</p></span>
         
+
+        
+    </li>
+    
+</ul>
 
         
     </li>

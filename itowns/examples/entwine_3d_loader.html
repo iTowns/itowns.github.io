@@ -1,6 +1,6 @@
 <html>
     <head>
-        <title>Itowns - Entwine 3D loader</title>
+        <title>iTowns - Entwine 3D loader</title>
 
         <script type="importmap">
         {
@@ -11,8 +11,8 @@
                 "GuiTools": "./jsm/GUI/GuiTools.js",
                 "LoadingScreen": "./jsm/GUI/LoadingScreen.js",
                 "itowns_widgets": "../dist/itowns_widgets.js",
-                "three": "https://unpkg.com/three@0.174.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.174.0/examples/jsm/",
+                "three": "https://unpkg.com/three@0.182.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.182.0/examples/jsm/",
                 "dat": "https://unpkg.com/dat.gui@0.7.9/build/dat.gui.module.js"
             }
         }
@@ -33,14 +33,12 @@
     </head>
     <body>
         <div id="description">Specify the URL of a Entwine Point Tree to load:
-            <input type="text" id="ept_url" />
-            <button id='readUrlButton'>Load</button>
-            <p>If your dataset is not displaying at the right location,
-            check that it has been converted in <code>EPSG:4978</code>.</p>
+            <input type="text" id="loadUrl" />
+            <button id='loadUrlBtn'>Load</button>
+            <button id="loadLyonBtn">Load "Grand Lyon" dataset</button>
             <div id="share"></div>
         </div>
-        <div id="viewerDiv">
-        </div>
+        <div id="viewerDiv"></div>
 
         <script type="module">
 
@@ -52,19 +50,30 @@
             import * as itowns from 'itowns';
             import * as debug from 'debug';
             import * as itowns_widgets from 'itowns_widgets';
+            import { zoomToLayerGlobe } from './jsm/PointCloudHelper.js';
+            import {getShareableURL} from './jsm/ExampleUtils.js';
+
+            window.itowns = itowns;
+            window.THREE = THREE;
+
             var debugGui = new lil();
             var viewerDiv = document.getElementById('viewerDiv');
 
             var view = new itowns.GlobeView(viewerDiv);
+            window.view = view;
 
             // Add one imagery layer to the scene and the miniView
             // This layer is defined in a json file but it could be defined as a plain js
             // object. See Layer* for more info.
-            itowns.Fetcher.json('./layers/JSONLayers/Ortho.json').then(function _(config) {
-                config.source = new itowns.WMTSSource(config.source);
-                var layer = new itowns.ColorLayer('Ortho', config);
-                view.addLayer(layer);
-            });
+            const [orthoConfig, ignMntHighResConfig, worldDtmConfig] = await Promise.all([
+                itowns.Fetcher.json('./layers/JSONLayers/Ortho.json'),
+                itowns.Fetcher.json('./layers/JSONLayers/IGN_MNT_HIGHRES.json'),
+                itowns.Fetcher.json('./layers/JSONLayers/WORLD_DTM.json'),
+            ]);
+            orthoConfig.source = new itowns.WMTSSource(orthoConfig.source);
+            var orthoLayer = new itowns.ColorLayer('Ortho', orthoConfig);
+            view.addLayer(orthoLayer);
+
             // Add two elevation layers.
             // These will deform iTowns globe geometry to represent terrain elevation.
             function addElevationLayerFromConfig(config) {
@@ -72,66 +81,64 @@
                 var layer = new itowns.ElevationLayer(config.id, config);
                 view.addLayer(layer);
             }
-            itowns.Fetcher.json('./layers/JSONLayers/IGN_MNT_HIGHRES.json').then(addElevationLayerFromConfig);
-            itowns.Fetcher.json('./layers/JSONLayers/WORLD_DTM.json').then(addElevationLayerFromConfig);
+            addElevationLayerFromConfig(ignMntHighResConfig);
+            addElevationLayerFromConfig(worldDtmConfig);
 
-            var eptLayer, eptSource;
+            // Check if an url had been given as an argument
+            // and parse to get url and options.
+            const urlParams = new URL(location).searchParams;
+            let url = urlParams.get('ept');
+            urlParams.delete('ept');
 
+            const options = {};
+            for (const [k, v] of urlParams) {
+                options[k] = isNaN(parseFloat(v, 10)) ? v : parseFloat(v, 10);
+            }
+
+            loadEPT(url, options);
+
+            var eptLayer;
             function onLayerReady() {
-                var lookAt = new THREE.Vector3();
-                eptLayer.root.bbox.getCenter(lookAt);
-                var coordLookAt = new itowns.Coordinates(view.referenceCrs, lookAt);
-
-                var size = new THREE.Vector3();
-                eptLayer.root.bbox.getSize(size);
-
-                view.controls.lookAtCoordinate({
-                    coord: coordLookAt,
-                    range: 2 * size.length(),
-                }, false);
+                zoomToLayerGlobe(view, eptLayer);
+                debug.PointCloudDebug.initTools(view, eptLayer, debugGui);
             }
 
-            function readEPTURL() {
-                var url = document.getElementById('ept_url').value || new URL(location.href).searchParams.get('ept');
+            function loadEPT(url, options) {
+                if(!url) return;
+                document.getElementById('share').innerHTML = `<a href="${getShareableURL(url, "ept")}" target="_blank">Link to share this view</a>`;
 
-                if (url) {
-                    loadEPT(url);
 
-                    document.getElementById('share').innerHTML = '<a href="' +
-                        location.href.replace(location.search, '?ept=' + url) +
-                        '" target="_blank">Link to share this view</a>';
-                    document.getElementById('ept_url').value = url;
-                }
-            }
-
-            function loadEPT(url) {
-                eptSource = new itowns.EntwinePointTileSource({ url });
+                const eptSource = new itowns.EntwinePointTileSource({ url });
 
                 if (eptLayer) {
-                    debugGui.removeFolder(eptLayer.debugUI);
+                    eptLayer.debugUI.destroy();
                     view.removeLayer('Entwine Point Tile');
                     view.notifyChange();
                     eptLayer.delete();
                 }
 
-                eptLayer = new itowns.EntwinePointTileLayer('Entwine Point Tile', {
+                const config = {
                     source: eptSource,
                     crs: view.referenceCrs,
-                });
+                    ...options,
+                };
+
+                eptLayer = new itowns.EntwinePointTileLayer('Entwine Point Tile', config);
 
                 itowns.View.prototype.addLayer.call(view, eptLayer).then(onLayerReady);
-
-                debug.PointCloudDebug.initTools(view, eptLayer, debugGui);
             }
 
-            const readUrlButton = document.getElementById('readUrlButton');
+            const loadUrlBtn = document.getElementById('loadUrlBtn');
+            loadUrlBtn.addEventListener('click', () => {
+                url = document.getElementById('loadUrl').value;
+                loadEPT(url);
+            });
 
-            readUrlButton.addEventListener('click', readEPTURL);
-
-            readEPTURL();
-            window.view = view;
-            window.itowns = itowns;
-            window.THREE = THREE;
+            const loadLyonBtn = document.getElementById('loadLyonBtn');
+            loadLyonBtn.addEventListener('click', () => {
+                url = 'https://download.data.grandlyon.com/files/grandlyon/imagerie/mnt2018/lidar/ept/';
+                loadEPT(url);
+            });
 
         </script>
     </body>
