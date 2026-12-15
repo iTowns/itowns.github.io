@@ -1,0 +1,858 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>C3DTilesLayer | iTowns - v2.47.0</title><meta name="description" content="Documentation for iTowns"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">iTowns - v2.47.0</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="../modules/itowns.html">itowns</a></li>
+<li><a href="" aria-current="page">C3DTilesLayer</a></li></ul>
+<h1>Class C3DTilesLayer</h1></div>
+<section class="tsd-panel tsd-hierarchy" data-refl="3672">
+<h4>Hierarchy (<a href="../hierarchy.html#itowns.C3DTilesLayer">View Summary</a>)</h4>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="itowns.GeometryLayer.html" class="tsd-signature-type tsd-kind-class">GeometryLayer</a>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">C3DTilesLayer</span></li></ul></li></ul></section><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L65">packages/Main/src/Layer/C3DTilesLayer.js:65</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">Index</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="constructors">Constructors<a href="#constructors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link deprecated"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="properties">Properties<a href="#properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#_cleanabletiles" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>_<wbr/>cleanable<wbr/>Tiles</span></a>
+<a href="#_promises" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>_<wbr/>promises</span></a>
+<a href="#_reject" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>_<wbr/>reject</span></a>
+<a href="#_resolve" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>_<wbr/>resolve</span></a>
+<a href="#_style" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>_<wbr/>style</span></a>
+<a href="#attachedlayers" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>attached<wbr/>Layers</span></a>
+<a href="#cache" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cache</span></a>
+<a href="#castshadow" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cast<wbr/>Shadow</span></a>
+<a href="#classification" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>classification</span></a>
+<a href="#cleanupdelay" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cleanup<wbr/>Delay</span></a>
+<a href="#crs" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>crs</span></a>
+<a href="#filteringextent" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>filtering<wbr/>Extent</span></a>
+<a href="#id" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>id</span></a>
+<a href="#info" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>info</span></a>
+<a href="#isc3dtileslayer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>is<wbr/>C3<wbr/>D<wbr/>Tiles<wbr/>Layer</span></a>
+<a href="#isgeometrylayer" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>is<wbr/>Geometry<wbr/>Layer</span></a>
+<a href="#islayer" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>is<wbr/>Layer</span></a>
+<a href="#name" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>name</span></a>
+<a href="#object3d" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>object3d</span></a>
+<a href="#opacity" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>opacity</span></a>
+<a href="#options" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>options</span></a>
+<a href="#overridematerials" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>override<wbr/>Materials</span></a>
+<a href="#pntsmaxattenuatedsize" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pnts<wbr/>Max<wbr/>Attenuated<wbr/>Size</span></a>
+<a href="#pntsminattenuatedsize" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pnts<wbr/>Min<wbr/>Attenuated<wbr/>Size</span></a>
+<a href="#pntsmode" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pnts<wbr/>Mode</span></a>
+<a href="#pntsshape" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pnts<wbr/>Shape</span></a>
+<a href="#pntssizemode" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pnts<wbr/>Size<wbr/>Mode</span></a>
+<a href="#protocol" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>protocol</span></a>
+<a href="#ready" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ready</span></a>
+<a href="#receiveshadow" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>receive<wbr/>Shadow</span></a>
+<a href="#registeredextensions" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>registered<wbr/>Extensions</span></a>
+<a href="#sizediagonaltexture" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>size<wbr/>Diagonal<wbr/>Texture</span></a>
+<a href="#source" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>source</span></a>
+<a href="#ssethreshold" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>sse<wbr/>Threshold</span></a>
+<a href="#structure" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>structure</span></a>
+<a href="#subdivisionthreshold" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>subdivision<wbr/>Threshold</span></a>
+<a href="#tilesc3dtilefeatures" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>tiles<wbr/>C3<wbr/>D<wbr/>Tile<wbr/>Features</span></a>
+<a href="#tileset" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>tileset</span></a>
+<a href="#whenready" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>when<wbr/>Ready</span></a>
+<a href="#wireframe" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>wireframe</span></a>
+<a href="#zoom" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>zoom</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="accessors">Accessors<a href="#accessors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#materialcount" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>material<wbr/>Count</span></a>
+<a href="#style" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>style</span></a>
+<a href="#visible" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>visible</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#addinitializationstep" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Initialization<wbr/>Step</span></a>
+<a href="#attach" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>attach</span></a>
+<a href="#convert" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>convert</span></a>
+<a href="#culling" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>culling</span></a>
+<a href="#definelayerproperty" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>define<wbr/>Layer<wbr/>Property</span></a>
+<a href="#delete" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>delete</span></a>
+<a href="#detach" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>detach</span></a>
+<a href="#getc3dtilefeaturefromintersectsarray" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>C3<wbr/>D<wbr/>Tile<wbr/>Feature<wbr/>From<wbr/>Intersects<wbr/>Array</span></a>
+<a href="#getdata" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Data</span></a>
+<a href="#getobjecttoupdateforattachedlayers" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Object<wbr/>To<wbr/>Update<wbr/>For<wbr/>Attached<wbr/>Layers</span></a>
+<a href="#initc3dtilefeatures" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>init<wbr/>C3<wbr/>D<wbr/>Tile<wbr/>Features</span></a>
+<a href="#ontilecontentloaded" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Tile<wbr/>Content<wbr/>Loaded</span></a>
+<a href="#pickobjectsat" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>pick<wbr/>Objects<wbr/>At</span></a>
+<a href="#postupdate" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>post<wbr/>Update</span></a>
+<a href="#preupdate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>pre<wbr/>Update</span></a>
+<a href="#startup" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>startup</span></a>
+<a href="#update" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update</span></a>
+<a href="#updatestyle" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Style</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="constructors-1">Constructors<a href="#constructors-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span class="deprecated">constructor</span><a href="#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructorc3dtileslayer"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">C3DTilesLayer</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">id</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">config</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span><br/>        <span class="tsd-kind-property">cleanupDelay</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">pntsMaxAttenuatedSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">pntsMinAttenuatedSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">pntsMode</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">pntsShape</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">pntsSizeMode</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">registeredExtensions</span><span class="tsd-signature-symbol">?:</span> <a href="itowns.C3DTExtensions.html" class="tsd-signature-type tsd-kind-class">C3DTExtensions</a><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">source</span><span class="tsd-signature-symbol">:</span> <a href="itowns.C3DTilesSource.html" class="tsd-signature-type tsd-kind-class">C3DTilesSource</a><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">sseThreshold</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">style</span><span class="tsd-signature-symbol">?:</span> <a href="itowns.Style.html" class="tsd-signature-type tsd-kind-class">Style</a><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">view</span><span class="tsd-signature-symbol">:</span> <a href="itowns.View.html" class="tsd-signature-type tsd-kind-class">View</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">C3DTilesLayer</a><a href="#constructorc3dtileslayer" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">id</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>The id of the layer, that should be unique.
+It is not mandatory, but an error will be emitted if this layer is
+added a
+<a href="itowns.View.html" class="tsd-kind-class">View</a> that already has a layer going by that id.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">config</span>: <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">cleanupDelay</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">pntsMaxAttenuatedSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">pntsMinAttenuatedSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">pntsMode</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">pntsShape</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">pntsSizeMode</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">registeredExtensions</span><span class="tsd-signature-symbol">?:</span> <a href="itowns.C3DTExtensions.html" class="tsd-signature-type tsd-kind-class">C3DTExtensions</a><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">source</span><span class="tsd-signature-symbol">:</span> <a href="itowns.C3DTilesSource.html" class="tsd-signature-type tsd-kind-class">C3DTilesSource</a><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">sseThreshold</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">style</span><span class="tsd-signature-symbol">?:</span> <a href="itowns.Style.html" class="tsd-signature-type tsd-kind-class">Style</a><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></span>
+<div class="tsd-comment tsd-typography"><p>configuration, all elements in it
+will be merged as is in the layer.</p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">cleanupDelay</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>The time (in ms) after which a tile content (and its children) are
+removed from the scene.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">pntsMaxAttenuatedSize</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>Maximum scale used by 'ATTENUATED' size mode</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">pntsMinAttenuatedSize</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>Minimum scale used by 'ATTENUATED' size mode</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">pntsMode</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span></h5>
+<div class="tsd-comment tsd-typography"><p><a href="itowns.PointsMaterial.html" class="tsd-kind-class">PointsMaterial</a> Point cloud coloring mode.
+Only 'COLOR' or 'CLASSIFICATION' are possible. COLOR uses RGB colors of the points,
+CLASSIFICATION uses a classification property of the batch table to color points.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">pntsShape</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span></h5>
+<div class="tsd-comment tsd-typography"><p>Point cloud point shape. Only 'CIRCLE' or 'SQUARE' are possible.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">pntsSizeMode</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span></h5>
+<div class="tsd-comment tsd-typography"><p><a href="itowns.PointsMaterial.html" class="tsd-kind-class">PointsMaterial</a> Point cloud size mode.
+Only 'VALUE' or 'ATTENUATED' or 'ADAPTIVE' are possible. VALUE use constant size, ATTENUATED compute size depending on distance
+from point to camera and ADAPTIVE computes the point size on a per-point basis rather than on a per-node basis.
+<strong>Warning:</strong> ADAPTIVE work only if point cloud is an octree</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">registeredExtensions</span><span class="tsd-signature-symbol">?: </span><a href="itowns.C3DTExtensions.html" class="tsd-signature-type tsd-kind-class">C3DTExtensions</a></h5>
+<div class="tsd-comment tsd-typography"><p>3D Tiles extensions managers registered for this tileset.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><span class="tsd-kind-property">source</span><span class="tsd-signature-symbol">: </span><a href="itowns.C3DTilesSource.html" class="tsd-signature-type tsd-kind-class">C3DTilesSource</a></h5>
+<div class="tsd-comment tsd-typography"><p>The source of 3d Tiles.</p>
+<p>name.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">sseThreshold</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>The <a href="https://github.com/CesiumGS/3d-tiles/blob/main/specification/README.md#geometric-error">Screen Space Error</a>
+threshold at which child nodes of the current node will be loaded and added to the scene.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">style</span><span class="tsd-signature-symbol">?: </span><a href="itowns.Style.html" class="tsd-signature-type tsd-kind-class">Style</a></h5>
+<div class="tsd-comment tsd-typography"><p>style used for this layer</p>
+</div></li></ul></li>
+<li><span><span class="tsd-kind-parameter">view</span>: <a href="itowns.View.html" class="tsd-signature-type tsd-kind-class">View</a></span>
+<div class="tsd-comment tsd-typography"><p>The view</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">C3DTilesLayer</a></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-deprecated">
+<h4 class="tsd-anchor-link" id="deprecated">Deprecated<a href="#deprecated" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>Deprecated 3D Tiles layer. Use <a href="itowns.OGC3DTilesLayer.html" class="tsd-kind-class">OGC3DTilesLayer</a> instead.</p>
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example">Example<a href="#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-9">// Create a new 3d-tiles layer from a web server</span><br/><span class="hl-13">const</span><span class="hl-2"> </span><span class="hl-14">l3dt</span><span class="hl-2"> = </span><span class="hl-13">new</span><span class="hl-2"> </span><span class="hl-11">C3DTilesLayer</span><span class="hl-2">(</span><span class="hl-12">&#39;3dtiles&#39;</span><span class="hl-2">, {</span><br/><span class="hl-2">     </span><span class="hl-10">name:</span><span class="hl-2"> </span><span class="hl-12">&#39;3dtl&#39;</span><span class="hl-2">,</span><br/><span class="hl-2">     </span><span class="hl-10">source:</span><span class="hl-2"> </span><span class="hl-13">new</span><span class="hl-2"> </span><span class="hl-11">C3DTilesSource</span><span class="hl-2">({</span><br/><span class="hl-2">          </span><span class="hl-10">url:</span><span class="hl-2"> </span><span class="hl-12">&#39;https://tileset.json&#39;</span><br/><span class="hl-2">     })</span><br/><span class="hl-2">}, </span><span class="hl-10">view</span><span class="hl-2">);</span><br/><span class="hl-17">View</span><span class="hl-2">.</span><span class="hl-10">prototype</span><span class="hl-2">.</span><span class="hl-10">addLayer</span><span class="hl-2">.</span><span class="hl-11">call</span><span class="hl-2">(</span><span class="hl-10">view</span><span class="hl-2">, </span><span class="hl-10">l3dt</span><span class="hl-2">);</span><br/><br/><span class="hl-9">// Create a new 3d-tiles layer from a Cesium ion server</span><br/><span class="hl-13">const</span><span class="hl-2"> </span><span class="hl-14">l3dt</span><span class="hl-2"> = </span><span class="hl-13">new</span><span class="hl-2"> </span><span class="hl-11">C3DTilesLayer</span><span class="hl-2">(</span><span class="hl-12">&#39;3dtiles&#39;</span><span class="hl-2">, {</span><br/><span class="hl-2">     </span><span class="hl-10">name:</span><span class="hl-2"> </span><span class="hl-12">&#39;3dtl&#39;</span><span class="hl-2">,</span><br/><span class="hl-2">     </span><span class="hl-10">source:</span><span class="hl-2"> </span><span class="hl-13">new</span><span class="hl-2"> </span><span class="hl-11">C3DTilesIonSource</span><span class="hl-2">({</span><br/><span class="hl-2">             </span><span class="hl-10">accessToken:</span><span class="hl-2"> </span><span class="hl-12">&#39;myAccessToken&#39;</span><span class="hl-2">,</span><br/><span class="hl-2">               </span><span class="hl-10">assetId:</span><span class="hl-2"> </span><span class="hl-7">12</span><br/><span class="hl-2">     })</span><br/><span class="hl-2">}, </span><span class="hl-10">view</span><span class="hl-2">);</span><br/><span class="hl-17">View</span><span class="hl-2">.</span><span class="hl-10">prototype</span><span class="hl-2">.</span><span class="hl-10">addLayer</span><span class="hl-2">.</span><span class="hl-11">call</span><span class="hl-2">(</span><span class="hl-10">view</span><span class="hl-2">, </span><span class="hl-10">l3dt</span><span class="hl-2">);</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>Overrides <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#constructor">constructor</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L117">packages/Main/src/Layer/C3DTilesLayer.js:117</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="_cleanabletiles"><span>_<wbr/>cleanable<wbr/>Tiles</span><a href="#_cleanabletiles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">_cleanableTiles</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L180">packages/Main/src/Layer/C3DTilesLayer.js:180</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="_promises"><code class="tsd-tag">Protected</code><span>_<wbr/>promises</span><a href="#_promises" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">_promises</span><span class="tsd-signature-symbol">:</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#_promises">_promises</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L148">packages/Main/src/Layer/Layer.js:148</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="_reject"><span>_<wbr/>reject</span><a href="#_reject" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">_reject</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">reason</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#_reject">_reject</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L155">packages/Main/src/Layer/Layer.js:155</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="_resolve"><span>_<wbr/>resolve</span><a href="#_resolve" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">_resolve</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#_resolve">_resolve</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L154">packages/Main/src/Layer/Layer.js:154</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="_style"><span>_<wbr/>style</span><a href="#_style" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">_style</span><span class="tsd-signature-symbol">:</span> <a href="itowns.Style.html" class="tsd-signature-type tsd-kind-class">Style</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L157">packages/Main/src/Layer/C3DTilesLayer.js:157</a></li>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L474">packages/Main/src/Layer/C3DTilesLayer.js:474</a></li>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L476">packages/Main/src/Layer/C3DTilesLayer.js:476</a></li>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L478">packages/Main/src/Layer/C3DTilesLayer.js:478</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="attachedlayers"><span>attached<wbr/>Layers</span><a href="#attachedlayers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">attachedLayers</span><span class="tsd-signature-symbol">:</span> <a href="itowns.Layer.html" class="tsd-signature-type tsd-kind-class">Layer</a><span class="tsd-signature-symbol">[]</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#attachedlayers">attachedLayers</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L118">packages/Main/src/Layer/GeometryLayer.js:118</a></li>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L228">packages/Main/src/Layer/GeometryLayer.js:228</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="cache"><span>cache</span><a href="#cache" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cache</span><span class="tsd-signature-symbol">:</span> <a href="https://developer.mozilla.org/docs/Web/API/Cache" class="tsd-signature-type external" target="_blank">Cache</a></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#cache">cache</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L167">packages/Main/src/Layer/Layer.js:167</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="castshadow"><span>cast<wbr/>Shadow</span><a href="#castshadow" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">castShadow</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-comment tsd-typography"><p>Whether the object gets rendered into shadow map.</p>
+</div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#castshadow">castShadow</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L137">packages/Main/src/Layer/GeometryLayer.js:137</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="classification"><span>classification</span><a href="#classification" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">classification</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L129">packages/Main/src/Layer/C3DTilesLayer.js:129</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cleanupdelay"><span>cleanup<wbr/>Delay</span><a href="#cleanupdelay" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cleanupDelay</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L122">packages/Main/src/Layer/C3DTilesLayer.js:122</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="crs"><span>crs</span><a href="#crs" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">crs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#crs">crs</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L119">packages/Main/src/Layer/Layer.js:119</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="filteringextent"><span>filtering<wbr/>Extent</span><a href="#filteringextent" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">filteringExtent</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#filteringextent">filteringExtent</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L130">packages/Main/src/Layer/GeometryLayer.js:130</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="id"><code class="tsd-tag">Readonly</code><span>id</span><a href="#id" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">id</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#id">id</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L101">packages/Main/src/Layer/Layer.js:101</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="info"><span>info</span><a href="#info" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">info</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">InfoLayer</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#info">info</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L137">packages/Main/src/Layer/Layer.js:137</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="isc3dtileslayer"><span>is<wbr/>C3<wbr/>D<wbr/>Tiles<wbr/>Layer</span><a href="#isc3dtileslayer" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">isC3DTilesLayer</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L120">packages/Main/src/Layer/C3DTilesLayer.js:120</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="isgeometrylayer"><code class="tsd-tag">Readonly</code><span>is<wbr/>Geometry<wbr/>Layer</span><a href="#isgeometrylayer" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">isGeometryLayer</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#isgeometrylayer">isGeometryLayer</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L84">packages/Main/src/Layer/GeometryLayer.js:84</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="islayer"><code class="tsd-tag">Readonly</code><span>is<wbr/>Layer</span><a href="#islayer" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">isLayer</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#islayer">isLayer</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L95">packages/Main/src/Layer/Layer.js:95</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="name"><span>name</span><a href="#name" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#name">name</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L124">packages/Main/src/Layer/C3DTilesLayer.js:124</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="object3d"><code class="tsd-tag">Readonly</code><span>object3d</span><a href="#object3d" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">object3d</span><span class="tsd-signature-symbol">:</span> <a href="https://threejs.org/docs/#Object3D" class="tsd-signature-type external" target="_blank">Object3D</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Object3DEventMap</span><span class="tsd-signature-symbol">&gt;</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#object3d">object3d</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L99">packages/Main/src/Layer/GeometryLayer.js:99</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="opacity"><span>opacity</span><a href="#opacity" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">opacity</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#opacity">opacity</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L108">packages/Main/src/Layer/GeometryLayer.js:108</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="options"><span>options</span><a href="#options" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">options</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#options">options</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L128">packages/Main/src/Layer/Layer.js:128</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="overridematerials"><span>override<wbr/>Materials</span><a href="#overridematerials" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">overrideMaterials</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L177">packages/Main/src/Layer/C3DTilesLayer.js:177</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="pntsmaxattenuatedsize"><span>pnts<wbr/>Max<wbr/>Attenuated<wbr/>Size</span><a href="#pntsmaxattenuatedsize" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">pntsMaxAttenuatedSize</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L132">packages/Main/src/Layer/C3DTilesLayer.js:132</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="pntsminattenuatedsize"><span>pnts<wbr/>Min<wbr/>Attenuated<wbr/>Size</span><a href="#pntsminattenuatedsize" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">pntsMinAttenuatedSize</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L131">packages/Main/src/Layer/C3DTilesLayer.js:131</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="pntsmode"><span>pnts<wbr/>Mode</span><a href="#pntsmode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">pntsMode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L127">packages/Main/src/Layer/C3DTilesLayer.js:127</a></li>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L138">packages/Main/src/Layer/C3DTilesLayer.js:138</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="pntsshape"><span>pnts<wbr/>Shape</span><a href="#pntsshape" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">pntsShape</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L128">packages/Main/src/Layer/C3DTilesLayer.js:128</a></li>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L147">packages/Main/src/Layer/C3DTilesLayer.js:147</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="pntssizemode"><span>pnts<wbr/>Size<wbr/>Mode</span><a href="#pntssizemode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">pntsSizeMode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L130">packages/Main/src/Layer/C3DTilesLayer.js:130</a></li>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L153">packages/Main/src/Layer/C3DTilesLayer.js:153</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="protocol"><span>protocol</span><a href="#protocol" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">protocol</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L123">packages/Main/src/Layer/C3DTilesLayer.js:123</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="ready"><span>ready</span><a href="#ready" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">ready</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#ready">ready</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L142">packages/Main/src/Layer/Layer.js:142</a></li>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L157">packages/Main/src/Layer/Layer.js:157</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="receiveshadow"><span>receive<wbr/>Shadow</span><a href="#receiveshadow" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">receiveShadow</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-comment tsd-typography"><p>Whether the material receives shadows.</p>
+</div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#receiveshadow">receiveShadow</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L143">packages/Main/src/Layer/GeometryLayer.js:143</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="registeredextensions"><span>registered<wbr/>Extensions</span><a href="#registeredextensions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">registeredExtensions</span><span class="tsd-signature-symbol">:</span> <a href="itowns.C3DTExtensions.html" class="tsd-signature-type tsd-kind-class">C3DTExtensions</a></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L125">packages/Main/src/Layer/C3DTilesLayer.js:125</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="sizediagonaltexture"><span>size<wbr/>Diagonal<wbr/>Texture</span><a href="#sizediagonaltexture" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">sizeDiagonalTexture</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#sizediagonaltexture">sizeDiagonalTexture</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L125">packages/Main/src/Layer/Layer.js:125</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="source"><span>source</span><a href="#source" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">source</span><span class="tsd-signature-symbol">:</span> <a href="itowns.Source.html" class="tsd-signature-type tsd-kind-class">Source</a></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#source">source</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L117">packages/Main/src/Layer/Layer.js:117</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="ssethreshold"><span>sse<wbr/>Threshold</span><a href="#ssethreshold" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">sseThreshold</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L121">packages/Main/src/Layer/C3DTilesLayer.js:121</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="structure"><span>structure</span><a href="#structure" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">structure</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#structure">structure</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L131">packages/Main/src/Layer/GeometryLayer.js:131</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="subdivisionthreshold"><span>subdivision<wbr/>Threshold</span><a href="#subdivisionthreshold" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">subdivisionThreshold</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#subdivisionthreshold">subdivisionThreshold</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L124">packages/Main/src/Layer/Layer.js:124</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="tilesc3dtilefeatures"><span>tiles<wbr/>C3<wbr/>D<wbr/>Tile<wbr/>Features</span><a href="#tilesc3dtilefeatures" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">tilesC3DTileFeatures</span><span class="tsd-signature-symbol">:</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map" class="tsd-signature-type external" target="_blank">Map</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map" class="tsd-signature-type external" target="_blank">Map</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <a href="itowns.C3DTFeature.html" class="tsd-signature-type tsd-kind-class">C3DTFeature</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span></div>
+<div class="tsd-comment tsd-typography"><p>Map all C3DTFeature of the layer according their tileId and their batchId
+Map&lt; tileId, Map&lt; batchId, C3DTFeature&gt;&gt;</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L168">packages/Main/src/Layer/C3DTilesLayer.js:168</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="tileset"><span>tileset</span><a href="#tileset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">tileset</span><span class="tsd-signature-symbol">:</span> <a href="itowns.C3DTileset.html" class="tsd-signature-type tsd-kind-class">C3DTileset</a></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L185">packages/Main/src/Layer/C3DTilesLayer.js:185</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="whenready"><span>when<wbr/>Ready</span><a href="#whenready" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">whenReady</span><span class="tsd-signature-symbol">:</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><a href="" class="tsd-signature-type tsd-kind-class">C3DTilesLayer</a><span class="tsd-signature-symbol">&gt;</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#whenready">whenReady</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L153">packages/Main/src/Layer/Layer.js:153</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="wireframe"><span>wireframe</span><a href="#wireframe" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">wireframe</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#wireframe">wireframe</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L113">packages/Main/src/Layer/GeometryLayer.js:113</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="zoom"><span>zoom</span><a href="#zoom" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">zoom</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">max</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">min</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span> <span class="tsd-signature-symbol">}</span></div>
+<div class="tsd-comment tsd-typography"><p>zoom properties.</p>
+</div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#zoom">zoom</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L132">packages/Main/src/Layer/Layer.js:132</a></li></ul></aside></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Accessors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="accessors-1">Accessors<a href="#accessors-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="materialcount"><span>material<wbr/>Count</span><a href="#materialcount" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="materialcountmaterialcount"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">materialCount</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L468">packages/Main/src/Layer/C3DTilesLayer.js:468</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="style"><span>style</span><a href="#style" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="stylestyle"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">style</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="itowns.Style.html" class="tsd-signature-type tsd-kind-class">Style</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">Returns <a href="itowns.Style.html" class="tsd-signature-type tsd-kind-class">Style</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L483">packages/Main/src/Layer/C3DTilesLayer.js:483</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="stylestyle-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">style</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <a href="itowns.Style.html" class="tsd-signature-type tsd-kind-class">Style</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <a href="itowns.Style.html" class="tsd-signature-type tsd-kind-class">Style</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L472">packages/Main/src/Layer/C3DTilesLayer.js:472</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="visible"><span>visible</span><a href="#visible" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="visiblevisible"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">visible</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.VpcLayer.html">VpcLayer</a>.<a href="itowns.VpcLayer.html#visible">visible</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L160">packages/Main/src/Layer/GeometryLayer.js:160</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="visiblevisible-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">visible</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.VpcLayer.html">VpcLayer</a>.<a href="itowns.VpcLayer.html#visible">visible</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L164">packages/Main/src/Layer/GeometryLayer.js:164</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="addinitializationstep"><span>add<wbr/>Initialization<wbr/>Step</span><a href="#addinitializationstep" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="addinitializationstep-1"><span class="tsd-kind-call-signature">addInitializationStep</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">undefined</span><a href="#addinitializationstep-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">undefined</span></h4><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#addinitializationstep">addInitializationStep</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L174">packages/Main/src/Layer/Layer.js:174</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="attach"><span>attach</span><a href="#attach" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="attach-1"><span class="tsd-kind-call-signature">attach</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">layer</span><span class="tsd-signature-symbol">:</span> <a href="itowns.Layer.html" class="tsd-signature-type tsd-kind-class">Layer</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#attach-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Attach another layer to this one. Layers attached to a GeometryLayer will
+be available in <code>geometryLayer.attachedLayers</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">layer</span>: <a href="itowns.Layer.html" class="tsd-signature-type tsd-kind-class">Layer</a></span>
+<div class="tsd-comment tsd-typography"><p>The layer to attach, that must have an <code>update</code>
+method.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#attach">attach</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L208">packages/Main/src/Layer/GeometryLayer.js:208</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="convert"><span>convert</span><a href="#convert" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="convert-1"><span class="tsd-kind-call-signature">convert</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">data</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><a href="#convert-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">data</span>: <span class="tsd-signature-type">any</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">any</span></h4><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#convert">convert</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L252">packages/Main/src/Layer/Layer.js:252</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="culling"><span>culling</span><a href="#culling" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="culling-1"><span class="tsd-kind-call-signature">culling</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#culling-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#culling">culling</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L197">packages/Main/src/Layer/GeometryLayer.js:197</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="definelayerproperty"><span>define<wbr/>Layer<wbr/>Property</span><a href="#definelayerproperty" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="definelayerproperty-1"><span class="tsd-kind-call-signature">defineLayerProperty</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">propertyName</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">defaultValue</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">onChange</span><span class="tsd-signature-symbol">?:</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Function" class="tsd-signature-type external" target="_blank">Function</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#definelayerproperty-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Defines a property for this layer, with a default value and a callback
+executed when the property changes.
+<br><br>
+When changing the property, it also emits an event, named following this
+convention: <code>${propertyName}-property-changed</code>, with <code>${propertyName}</code>
+being replaced by the name of the property.  For example, if the added
+property name is <code>frozen</code>, it will emit a <code>frozen-property-changed</code>.
+<br><br></p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">propertyName</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>The name of the property, also used in
+the emitted event name.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">defaultValue</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>The default set value.</p>
+</div></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">onChange</span>: <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Function" class="tsd-signature-type external" target="_blank">Function</a></span>
+<div class="tsd-comment tsd-typography"><p>The function executed when the property is
+changed. Parameters are the layer the property is defined on, and the
+name of the property.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-the-emitted-event-has-some-properties-assigned-to-it">Example: The emitted event has some properties assigned to it<a href="#example-the-emitted-event-has-some-properties-assigned-to-it" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="js"><span class="hl-10">event</span><span class="hl-2"> = {</span><br/><span class="hl-2">    </span><span class="hl-10">new:</span><span class="hl-2"> {</span><br/><span class="hl-2">        ${</span><span class="hl-10">propertyName</span><span class="hl-2">}</span><span class="hl-10">:</span><span class="hl-2"> * </span><span class="hl-9">// the new value of the property</span><br/><span class="hl-2">    },</span><br/><span class="hl-2">    </span><span class="hl-10">previous:</span><span class="hl-2"> {</span><br/><span class="hl-2">        ${</span><span class="hl-10">propertyName</span><span class="hl-2">}</span><span class="hl-10">:</span><span class="hl-2"> * </span><span class="hl-9">// the previous value of the property</span><br/><span class="hl-2">    },</span><br/><span class="hl-2">    </span><span class="hl-10">target:</span><span class="hl-2"> </span><span class="hl-10">Layer</span><span class="hl-2"> </span><span class="hl-9">// the layer it has been dispatched from</span><br/><span class="hl-2">    </span><span class="hl-10">type</span><span class="hl-2">: </span><span class="hl-10">string</span><span class="hl-2"> </span><span class="hl-9">// the name of the emitted event</span><br/><span class="hl-2">}</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#definelayerproperty">defineLayerProperty</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L225">packages/Main/src/Layer/Layer.js:225</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="delete"><span>delete</span><a href="#delete" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="delete-1"><span class="tsd-kind-call-signature">delete</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">clearCache</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#delete-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>All layer's 3D objects are removed from the scene and disposed from the video device.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">clearCache</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>Whether to clear the layer cache or not</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#delete">delete</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L237">packages/Main/src/Layer/GeometryLayer.js:237</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="detach"><span>detach</span><a href="#detach" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="detach-1"><span class="tsd-kind-call-signature">detach</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">layer</span><span class="tsd-signature-symbol">:</span> <a href="itowns.Layer.html" class="tsd-signature-type tsd-kind-class">Layer</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#detach-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Detach a layer attached to this one. See <a href="itowns.GeometryLayer.html#attach" class="tsd-kind-method">attach</a> to learn how to
+attach a layer.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">layer</span>: <a href="itowns.Layer.html" class="tsd-signature-type tsd-kind-class">Layer</a></span>
+<div class="tsd-comment tsd-typography"><p>The layer to detach.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><p>Confirmation of the detachment of the layer.</p>
+<aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#detach">detach</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L226">packages/Main/src/Layer/GeometryLayer.js:226</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getc3dtilefeaturefromintersectsarray"><span>get<wbr/>C3<wbr/>D<wbr/>Tile<wbr/>Feature<wbr/>From<wbr/>Intersects<wbr/>Array</span><a href="#getc3dtilefeaturefromintersectsarray" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getc3dtilefeaturefromintersectsarray-1"><span class="tsd-kind-call-signature">getC3DTileFeatureFromIntersectsArray</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">intersects</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="itowns.C3DTFeature.html" class="tsd-signature-type tsd-kind-class">C3DTFeature</a><a href="#getc3dtilefeaturefromintersectsarray-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Get the closest c3DTileFeature of an intersects array.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">intersects</span>: <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>An array containing all
+targets picked under specified coordinates. Intersects can be
+computed with view.pickObjectsAt(..). See fillHTMLWithPickingInfo()
+in 3dTilesHelper.js for an example.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="itowns.C3DTFeature.html" class="tsd-signature-type tsd-kind-class">C3DTFeature</a></h4><ul>
+<li>the closest C3DTileFeature of the intersects array</li>
+</ul>
+<aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L247">packages/Main/src/Layer/C3DTilesLayer.js:247</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="getdata"><span>get<wbr/>Data</span><a href="#getdata" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="getdata-1"><span class="tsd-kind-call-signature">getData</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">from</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">to</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><a href="#getdata-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">from</span>: <span class="tsd-signature-type">any</span></span></li>
+<li><span><span class="tsd-kind-parameter">to</span>: <span class="tsd-signature-type">any</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">any</span></h4><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#getdata">getData</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L256">packages/Main/src/Layer/Layer.js:256</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getobjecttoupdateforattachedlayers"><span>get<wbr/>Object<wbr/>To<wbr/>Update<wbr/>For<wbr/>Attached<wbr/>Layers</span><a href="#getobjecttoupdateforattachedlayers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getobjecttoupdateforattachedlayers-1"><span class="tsd-kind-call-signature">getObjectToUpdateForAttachedLayers</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">meta</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span><br/>    <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">elements</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">parent</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span> <span class="tsd-signature-symbol">}</span><br/>    <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">elements</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">parent</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">undefined</span> <span class="tsd-signature-symbol">}</span><br/>    <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><a href="#getobjecttoupdateforattachedlayers-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">meta</span>: <span class="tsd-signature-type">any</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <br/>    <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">elements</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">parent</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span> <span class="tsd-signature-symbol">}</span><br/>    <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">elements</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">parent</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">undefined</span> <span class="tsd-signature-symbol">}</span><br/>    <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></h4><aside class="tsd-sources">
+<p>Overrides <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#getobjecttoupdateforattachedlayers">getObjectToUpdateForAttachedLayers</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L216">packages/Main/src/Layer/C3DTilesLayer.js:216</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="initc3dtilefeatures"><span>init<wbr/>C3<wbr/>D<wbr/>Tile<wbr/>Features</span><a href="#initc3dtilefeatures" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="initc3dtilefeatures-1"><span class="tsd-kind-call-signature">initC3DTileFeatures</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">tileContent</span><span class="tsd-signature-symbol">:</span> <a href="https://threejs.org/docs/#Object3D" class="tsd-signature-type external" target="_blank">Object3D</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Object3DEventMap</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#initc3dtilefeatures-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Initialize C3DTileFeatures from tileContent</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">tileContent</span>: <a href="https://threejs.org/docs/#Object3D" class="tsd-signature-type external" target="_blank">Object3D</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Object3DEventMap</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>tile as <a href="https://threejs.org/docs/#Object3D">THREE.Object3D</a></p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L294">packages/Main/src/Layer/C3DTilesLayer.js:294</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="ontilecontentloaded"><span>on<wbr/>Tile<wbr/>Content<wbr/>Loaded</span><a href="#ontilecontentloaded" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="ontilecontentloaded-1"><span class="tsd-kind-call-signature">onTileContentLoaded</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">tileContent</span><span class="tsd-signature-symbol">:</span> <a href="https://threejs.org/docs/#Object3D" class="tsd-signature-type external" target="_blank">Object3D</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Object3DEventMap</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#ontilecontentloaded-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Called when a tile content is loaded</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">tileContent</span>: <a href="https://threejs.org/docs/#Object3D" class="tsd-signature-type external" target="_blank">Object3D</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Object3DEventMap</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>tile as <a href="https://threejs.org/docs/#Object3D">THREE.Object3D</a></p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L280">packages/Main/src/Layer/C3DTilesLayer.js:280</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="pickobjectsat"><span>pick<wbr/>Objects<wbr/>At</span><a href="#pickobjectsat" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="pickobjectsat-1"><span class="tsd-kind-call-signature">pickObjectsAt</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">view</span><span class="tsd-signature-symbol">:</span> <a href="itowns.View.html" class="tsd-signature-type tsd-kind-class">View</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">coordinates</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">object</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">radius</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">target</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span><a href="#pickobjectsat-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Picking method for this layer.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">view</span>: <a href="itowns.View.html" class="tsd-signature-type tsd-kind-class">View</a></span>
+<div class="tsd-comment tsd-typography"><p>The view instance.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">coordinates</span>: <span class="tsd-signature-type">object</span></span>
+<div class="tsd-comment tsd-typography"><p>The coordinates to pick in the view. It
+should have at least <code>x</code> and <code>y</code> properties.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">radius</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>Radius of the picking circle.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">target</span>: <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol"> = []</span></span>
+<div class="tsd-comment tsd-typography"><p>target to push result.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span></h4><p>An array containing all targets picked under the
+specified coordinates.</p>
+<aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#pickobjectsat">pickObjectsAt</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L265">packages/Main/src/Layer/GeometryLayer.js:265</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="postupdate"><span>post<wbr/>Update</span><a href="#postupdate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="postupdate-1"><span class="tsd-kind-call-signature">postUpdate</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#postupdate-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#postupdate">postUpdate</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/GeometryLayer.js#L194">packages/Main/src/Layer/GeometryLayer.js:194</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="preupdate"><span>pre<wbr/>Update</span><a href="#preupdate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="preupdate-1"><span class="tsd-kind-call-signature">preUpdate</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span><a href="#preupdate-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">context</span>: <span class="tsd-signature-type">any</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L208">packages/Main/src/Layer/C3DTilesLayer.js:208</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="startup"><span>startup</span><a href="#startup" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="startup-1"><span class="tsd-kind-call-signature">startup</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#startup-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>The startup stage is the first stage of the layer lifecycle. It is called
+internally when the layer is added to the view.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<p>Inherited from <a href="itowns.GeometryLayer.html">GeometryLayer</a>.<a href="itowns.GeometryLayer.html#startup">startup</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/Layer.js#L186">packages/Main/src/Layer/Layer.js:186</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="update"><span>update</span><a href="#update" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="update-1"><span class="tsd-kind-call-signature">update</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">layer</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">node</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><a href="#update-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">context</span>: <span class="tsd-signature-type">any</span></span></li>
+<li><span><span class="tsd-kind-parameter">layer</span>: <span class="tsd-signature-type">any</span></span></li>
+<li><span><span class="tsd-kind-parameter">node</span>: <span class="tsd-signature-type">any</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">any</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L212">packages/Main/src/Layer/C3DTilesLayer.js:212</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="updatestyle"><span>update<wbr/>Style</span><a href="#updatestyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="updatestyle-1"><span class="tsd-kind-call-signature">updateStyle</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">allowTileIdList</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#updatestyle-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Update style of the C3DTFeatures, an allowList of tile id can be passed to only update certain tile.
+Note that this function only update <a href="https://threejs.org/docs/#Object3D">THREE.Object3D</a> materials, in order to see style changes you should call view.notifyChange()</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">allowTileIdList</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></span>
+<div class="tsd-comment tsd-typography"><p>tile ids to allow in updateStyle computation if null all tiles are updated</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><p>true if style updated false otherwise</p>
+<aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Layer/C3DTilesLayer.js#L362">packages/Main/src/Layer/C3DTilesLayer.js:362</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Constructors</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
+<div><a href="#_cleanabletiles"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>_<wbr/>cleanable<wbr/>Tiles</span></a><a href="#_promises" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>_<wbr/>promises</span></a><a href="#_reject" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>_<wbr/>reject</span></a><a href="#_resolve" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>_<wbr/>resolve</span></a><a href="#_style"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>_<wbr/>style</span></a><a href="#attachedlayers" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>attached<wbr/>Layers</span></a><a href="#cache" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cache</span></a><a href="#castshadow" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cast<wbr/>Shadow</span></a><a href="#classification"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>classification</span></a><a href="#cleanupdelay"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cleanup<wbr/>Delay</span></a><a href="#crs" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>crs</span></a><a href="#filteringextent" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>filtering<wbr/>Extent</span></a><a href="#id" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>id</span></a><a href="#info" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>info</span></a><a href="#isc3dtileslayer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>is<wbr/>C3<wbr/>D<wbr/>Tiles<wbr/>Layer</span></a><a href="#isgeometrylayer" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>is<wbr/>Geometry<wbr/>Layer</span></a><a href="#islayer" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>is<wbr/>Layer</span></a><a href="#name" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>name</span></a><a href="#object3d" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>object3d</span></a><a href="#opacity" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>opacity</span></a><a href="#options" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>options</span></a><a href="#overridematerials"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>override<wbr/>Materials</span></a><a href="#pntsmaxattenuatedsize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pnts<wbr/>Max<wbr/>Attenuated<wbr/>Size</span></a><a href="#pntsminattenuatedsize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pnts<wbr/>Min<wbr/>Attenuated<wbr/>Size</span></a><a href="#pntsmode"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pnts<wbr/>Mode</span></a><a href="#pntsshape"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pnts<wbr/>Shape</span></a><a href="#pntssizemode"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pnts<wbr/>Size<wbr/>Mode</span></a><a href="#protocol"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>protocol</span></a><a href="#ready" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ready</span></a><a href="#receiveshadow" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>receive<wbr/>Shadow</span></a><a href="#registeredextensions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>registered<wbr/>Extensions</span></a><a href="#sizediagonaltexture" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>size<wbr/>Diagonal<wbr/>Texture</span></a><a href="#source" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>source</span></a><a href="#ssethreshold"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>sse<wbr/>Threshold</span></a><a href="#structure" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>structure</span></a><a href="#subdivisionthreshold" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>subdivision<wbr/>Threshold</span></a><a href="#tilesc3dtilefeatures"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>tiles<wbr/>C3<wbr/>D<wbr/>Tile<wbr/>Features</span></a><a href="#tileset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>tileset</span></a><a href="#whenready" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>when<wbr/>Ready</span></a><a href="#wireframe" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>wireframe</span></a><a href="#zoom" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>zoom</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Accessors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Accessors</summary>
+<div><a href="#materialcount"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>material<wbr/>Count</span></a><a href="#style"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>style</span></a><a href="#visible" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>visible</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
+<div><a href="#addinitializationstep" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Initialization<wbr/>Step</span></a><a href="#attach" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>attach</span></a><a href="#convert" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>convert</span></a><a href="#culling" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>culling</span></a><a href="#definelayerproperty" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>define<wbr/>Layer<wbr/>Property</span></a><a href="#delete" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>delete</span></a><a href="#detach" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>detach</span></a><a href="#getc3dtilefeaturefromintersectsarray"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>C3<wbr/>D<wbr/>Tile<wbr/>Feature<wbr/>From<wbr/>Intersects<wbr/>Array</span></a><a href="#getdata" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Data</span></a><a href="#getobjecttoupdateforattachedlayers"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Object<wbr/>To<wbr/>Update<wbr/>For<wbr/>Attached<wbr/>Layers</span></a><a href="#initc3dtilefeatures"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>init<wbr/>C3<wbr/>D<wbr/>Tile<wbr/>Features</span></a><a href="#ontilecontentloaded"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Tile<wbr/>Content<wbr/>Loaded</span></a><a href="#pickobjectsat" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>pick<wbr/>Objects<wbr/>At</span></a><a href="#postupdate" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>post<wbr/>Update</span></a><a href="#preupdate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>pre<wbr/>Update</span></a><a href="#startup" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>startup</span></a><a href="#update"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update</span></a><a href="#updatestyle"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Style</span></a></div></details></div></details></div>
+<div class="site-menu">
+<div class="itowns-version-switch" style="margin-bottom: 1rem;"><label for="itowns-version-switch">Version: </label><select id="itowns-version-switch" style="background: var(--color-background-secondary); color: var(--color-text); border: 1px solid var(--color-accent); border-radius: 4px; padding: 2px 6px;"><option value="latest">latest</option><option value="next">next</option></select><script>(() => {
+    const select = document.getElementById('itowns-version-switch');
+    const match = location.pathname.match(/^(.*\/itowns)(\/dev)?\/docs\/(.*)$/);
+    const root = match ? match[1] : 'https://www.itowns-project.org/itowns';
+    const page = match ? match[3] : '';
+    if (match) { select.value = match[2] ? 'next' : 'latest'; }
+    select.addEventListener('change', async () => {
+        const home = root + (select.value === 'next' ? '/dev' : '') + '/docs/';
+        let target = home + page + location.hash;
+        try {
+            const res = await fetch(home + page, { method: 'HEAD' });
+            if (!res.ok) { target = home; }
+        } catch (e) {
+            target = home;
+        }
+        location.href = target;
+    });
+})();</script></div>
+<nav class="tsd-navigation"><a href="../modules.html">iTowns - v2.47.0</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>

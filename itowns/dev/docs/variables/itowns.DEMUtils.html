@@ -1,0 +1,152 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>DEMUtils | iTowns - v2.47.0</title><meta name="description" content="Documentation for iTowns"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">iTowns - v2.47.0</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="../modules/itowns.html">itowns</a></li>
+<li><a href="" aria-current="page">DEMUtils</a></li></ul>
+<h1>Variable DEMUtils</h1></div>
+<div class="tsd-signature"><span class="tsd-kind-variable">DEMUtils</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">FAST_READ_Z</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">placeObjectOnGround</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">layer</span><span class="tsd-signature-symbol">:</span> <a href="../classes/itowns.TiledGeometryLayer.html" class="tsd-signature-type tsd-kind-class">TiledGeometryLayer</a><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">crs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">obj</span><span class="tsd-signature-symbol">:</span> <a href="https://threejs.org/docs/#Object3D" class="tsd-signature-type external" target="_blank">Object3D</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Object3DEventMap</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">method</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">modifyGeometry</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">tileHint</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">TileMesh</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">PRECISE_READ_Z</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-call-signature">getElevationValueAt</span><span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">layer</span><span class="tsd-signature-symbol">:</span> <a href="../classes/itowns.TiledGeometryLayer.html" class="tsd-signature-type tsd-kind-class">TiledGeometryLayer</a><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">coord</span><span class="tsd-signature-symbol">:</span> <a href="../classes/itowns.Coordinates.html" class="tsd-signature-type tsd-kind-class">Coordinates</a><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">method</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">tileHint</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">TileMesh</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-call-signature">getTerrainObjectAt</span><span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">layer</span><span class="tsd-signature-symbol">:</span> <a href="../classes/itowns.TiledGeometryLayer.html" class="tsd-signature-type tsd-kind-class">TiledGeometryLayer</a><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">coord</span><span class="tsd-signature-symbol">:</span> <a href="../classes/itowns.Coordinates.html" class="tsd-signature-type tsd-kind-class">Coordinates</a><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">method</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">tileHint</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">TileMesh</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">cache</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">object</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/itowns.Terrain.html" class="tsd-signature-type tsd-kind-interface">Terrain</a><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
+<div class="tsd-comment tsd-typography"><p>Utility module to retrieve elevation at a given coordinates. The returned
+value is read in the elevation textures used by the graphics card to render
+the tiles (globe or plane). This implies that the return value may change
+depending on the current tile resolution.</p>
+</div>
+<div class="tsd-type-declaration">
+<h4>Type Declaration</h4>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5 id="fast_read_z"><span class="tsd-kind-property">FAST_READ_Z</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">number</span></h5></li>
+<li class="tsd-parameter">
+<h5 id="placeobjectonground"><span class="tsd-kind-property">placeObjectOnGround</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">layer</span><span class="tsd-signature-symbol">:</span> <a href="../classes/itowns.TiledGeometryLayer.html" class="tsd-signature-type tsd-kind-class">TiledGeometryLayer</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">crs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">obj</span><span class="tsd-signature-symbol">:</span> <a href="https://threejs.org/docs/#Object3D" class="tsd-signature-type external" target="_blank">Object3D</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Object3DEventMap</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">method</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">modifyGeometry</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">tileHint</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">TileMesh</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">boolean</span></h5></li>
+<li class="tsd-parameter">
+<h5 id="precise_read_z"><span class="tsd-kind-property">PRECISE_READ_Z</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">number</span></h5></li>
+<li class="tsd-parameter">
+<h5 id="getelevationvalueat"><span class="tsd-kind-method">getElevationValueAt</span><span class="tsd-signature-symbol">:</span> function</h5>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getelevationvalueat-1"><span class="tsd-kind-call-signature">getElevationValueAt</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">layer</span><span class="tsd-signature-symbol">:</span> <a href="../classes/itowns.TiledGeometryLayer.html" class="tsd-signature-type tsd-kind-class">TiledGeometryLayer</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">coord</span><span class="tsd-signature-symbol">:</span> <a href="../classes/itowns.Coordinates.html" class="tsd-signature-type tsd-kind-class">Coordinates</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">method</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">tileHint</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">TileMesh</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getelevationvalueat-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Gives the elevation value of <a href="../classes/itowns.TiledGeometryLayer.html" class="tsd-kind-class">TiledGeometryLayer</a>, at a specific
+<a href="../classes/itowns.Coordinates.html" class="tsd-kind-class">Coordinates</a>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">layer</span>: <a href="../classes/itowns.TiledGeometryLayer.html" class="tsd-signature-type tsd-kind-class">TiledGeometryLayer</a></span>
+<div class="tsd-comment tsd-typography"><p>The tile layer owning the elevation
+textures we're going to query. This is typically a <a href="../classes/itowns.GlobeLayer.html" class="tsd-kind-class">GlobeLayer</a> or
+<a href="../classes/itowns.PlanarLayer.html" class="tsd-kind-class">PlanarLayer</a> (accessible through <code>view.tileLayer</code>).</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">coord</span>: <a href="../classes/itowns.Coordinates.html" class="tsd-signature-type tsd-kind-class">Coordinates</a></span>
+<div class="tsd-comment tsd-typography"><p>The coordinates that we're interested in.</p>
+</div></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">method</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = FAST_READ_Z</span></span>
+<div class="tsd-comment tsd-typography"><p>There are two available methods:
+<code>FAST_READ_Z</code> (default) or <code>PRECISE_READ_Z</code>. The first one is faster,
+while the second one is slower but gives better precision.</p>
+</div></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">tileHint</span>: <span class="tsd-signature-type">TileMesh</span><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>Optional array of tiles to speed up the
+process. You can give candidates tiles likely to contain <code>coord</code>.
+Otherwise the lookup process starts from the root of <code>layer</code>.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>If found, a value in meters is returned; otherwise
+<code>undefined</code>.</p>
+<aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Utils/DEMUtils.js#L43">packages/Main/src/Utils/DEMUtils.js:43</a></li></ul></aside></div></li></ul></li>
+<li class="tsd-parameter">
+<h5 id="getterrainobjectat"><span class="tsd-kind-method">getTerrainObjectAt</span><span class="tsd-signature-symbol">:</span> function</h5>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getterrainobjectat-1"><span class="tsd-kind-call-signature">getTerrainObjectAt</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">layer</span><span class="tsd-signature-symbol">:</span> <a href="../classes/itowns.TiledGeometryLayer.html" class="tsd-signature-type tsd-kind-class">TiledGeometryLayer</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">coord</span><span class="tsd-signature-symbol">:</span> <a href="../classes/itowns.Coordinates.html" class="tsd-signature-type tsd-kind-class">Coordinates</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">method</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">tileHint</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">TileMesh</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">cache</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">object</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/itowns.Terrain.html" class="tsd-signature-type tsd-kind-interface">Terrain</a><a href="#getterrainobjectat-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Gives a <a href="../interfaces/itowns.Terrain.html" class="tsd-kind-interface">Terrain</a> object, at a specific <a href="../classes/itowns.Coordinates.html" class="tsd-kind-class">Coordinates</a>. The returned
+object is as follow:</p>
+<ul>
+<li><code>coord</code>, Coordinate, coord.z is the value in meters of the elevation at the coordinates</li>
+<li><code>texture</code>, the texture where the <code>z</code> value has been read from</li>
+<li><code>tile</code>, the tile containing the texture</li>
+</ul>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">layer</span>: <a href="../classes/itowns.TiledGeometryLayer.html" class="tsd-signature-type tsd-kind-class">TiledGeometryLayer</a></span>
+<div class="tsd-comment tsd-typography"><p>The tile layer owning the elevation
+textures we're going to query. This is typically a <a href="../classes/itowns.GlobeLayer.html" class="tsd-kind-class">GlobeLayer</a> or
+<a href="../classes/itowns.PlanarLayer.html" class="tsd-kind-class">PlanarLayer</a> (accessible through <code>view.tileLayer</code>).</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">coord</span>: <a href="../classes/itowns.Coordinates.html" class="tsd-signature-type tsd-kind-class">Coordinates</a></span>
+<div class="tsd-comment tsd-typography"><p>The coordinates that we're interested in.</p>
+</div></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">method</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = FAST_READ_Z</span></span>
+<div class="tsd-comment tsd-typography"><p>There are two available methods:
+<code>FAST_READ_Z</code> (default) or <code>PRECISE_READ_Z</code>. The first one is faster,
+while the second one is slower but gives better precision.</p>
+</div></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">tileHint</span>: <span class="tsd-signature-type">TileMesh</span><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>Optional array of tiles to speed up the
+process. You can give candidates tiles likely to contain <code>coord</code>.
+Otherwise the lookup process starts from the root of <code>layer</code>.</p>
+</div></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">cache</span>: <span class="tsd-signature-type">object</span></span>
+<div class="tsd-comment tsd-typography"><p>Object to cache previous result and speed up the next `getTerrainObjectAt`` use.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="../interfaces/itowns.Terrain.html" class="tsd-signature-type tsd-kind-interface">Terrain</a></h4><ul>
+<li>The <a href="../interfaces/itowns.Terrain.html" class="tsd-kind-interface">Terrain</a> object.
+properties.</li>
+</ul>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example">Example<a href="#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-9">// place mesh on the ground</span><br/><span class="hl-13">const</span><span class="hl-2"> </span><span class="hl-14">coord</span><span class="hl-2"> = </span><span class="hl-13">new</span><span class="hl-2"> </span><span class="hl-11">Coordinates</span><span class="hl-2">(</span><span class="hl-12">&#39;EPSG:4326&#39;</span><span class="hl-2">, </span><span class="hl-7">6</span><span class="hl-2">, </span><span class="hl-7">45</span><span class="hl-2">);</span><br/><span class="hl-13">const</span><span class="hl-2"> </span><span class="hl-14">result</span><span class="hl-2"> = </span><span class="hl-10">DEMUtils</span><span class="hl-2">.</span><span class="hl-11">getTerrainObjectAt</span><span class="hl-2">(</span><span class="hl-10">view</span><span class="hl-2">.</span><span class="hl-10">tileLayer</span><span class="hl-2">, </span><span class="hl-10">coord</span><span class="hl-2">)</span><br/><span class="hl-10">mesh</span><span class="hl-2">.</span><span class="hl-10">position</span><span class="hl-2">.</span><span class="hl-11">copy</span><span class="hl-2">(</span><span class="hl-10">result</span><span class="hl-2">.</span><span class="hl-10">coord</span><span class="hl-2">.</span><span class="hl-11">as</span><span class="hl-2">(</span><span class="hl-10">view</span><span class="hl-2">.</span><span class="hl-10">referenceCrs</span><span class="hl-2">));</span><br/><span class="hl-10">view</span><span class="hl-2">.</span><span class="hl-10">scene</span><span class="hl-2">.</span><span class="hl-11">add</span><span class="hl-2">(</span><span class="hl-10">mesh</span><span class="hl-2">);</span><br/><span class="hl-10">mesh</span><span class="hl-2">.</span><span class="hl-11">updateMatrixWorld</span><span class="hl-2">();</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Utils/DEMUtils.js#L80">packages/Main/src/Utils/DEMUtils.js:80</a></li></ul></aside></div></li></ul></li></ul></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/iTowns/itowns/blob/0815003bce43966092c9ee1c1d1b0ac324cfc184/packages/Main/src/Utils/DEMUtils.js#L24">packages/Main/src/Utils/DEMUtils.js:24</a></li></ul></aside></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div></div>
+<div class="site-menu">
+<div class="itowns-version-switch" style="margin-bottom: 1rem;"><label for="itowns-version-switch">Version: </label><select id="itowns-version-switch" style="background: var(--color-background-secondary); color: var(--color-text); border: 1px solid var(--color-accent); border-radius: 4px; padding: 2px 6px;"><option value="latest">latest</option><option value="next">next</option></select><script>(() => {
+    const select = document.getElementById('itowns-version-switch');
+    const match = location.pathname.match(/^(.*\/itowns)(\/dev)?\/docs\/(.*)$/);
+    const root = match ? match[1] : 'https://www.itowns-project.org/itowns';
+    const page = match ? match[3] : '';
+    if (match) { select.value = match[2] ? 'next' : 'latest'; }
+    select.addEventListener('change', async () => {
+        const home = root + (select.value === 'next' ? '/dev' : '') + '/docs/';
+        let target = home + page + location.hash;
+        try {
+            const res = await fetch(home + page, { method: 'HEAD' });
+            if (!res.ok) { target = home; }
+        } catch (e) {
+            target = home;
+        }
+        location.href = target;
+    });
+})();</script></div>
+<nav class="tsd-navigation"><a href="../modules.html">iTowns - v2.47.0</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>

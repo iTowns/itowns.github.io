@@ -119,7 +119,9 @@ export const CombinedDataScene = {
         const itownsView = CombinedDataScene.getItownsView();
         configContainer.style.display = 'block';
         itownsView.scene.add(...(CombinedDataScene.meshes ?? []));
-        itownsView.addFrameRequester(itowns.MAIN_LOOP_EVENTS.BEFORE_RENDER, CombinedDataScene.event);
+        if (CombinedDataScene.event) {
+            itownsView.addFrameRequester(itowns.MAIN_LOOP_EVENTS.BEFORE_RENDER, CombinedDataScene.event);
+        }
         const layer = Layers.PointCloudLayer.cachedLayer;
         if (layer.material.mode === itowns.PNTS_MODE.COLOR) {
             colorButton.classList.add('active');
@@ -134,7 +136,9 @@ export const CombinedDataScene = {
         const itownsView = CombinedDataScene.getItownsView();
         configContainer.style.display = 'none';
         itownsView.scene.remove(...(CombinedDataScene.meshes ?? []));
-        itownsView.removeFrameRequester(itowns.MAIN_LOOP_EVENTS.BEFORE_RENDER, CombinedDataScene.event);
+        if (CombinedDataScene.event) {
+            itownsView.removeFrameRequester(itowns.MAIN_LOOP_EVENTS.BEFORE_RENDER, CombinedDataScene.event);
+        }
     },
 };
 //# sourceMappingURL=CombinedDataScene.js.map

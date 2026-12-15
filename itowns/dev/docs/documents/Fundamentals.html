@@ -1,0 +1,192 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>Fundamentals | iTowns - v2.47.0</title><meta name="description" content="Documentation for iTowns"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">iTowns - v2.47.0</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">Fundamentals</a></li></ul></div>
+<div class="tsd-panel tsd-typography"><h1 id="tutorial-getting-started---fundamentals" class="tsd-anchor-link">Tutorial : Getting started - Fundamentals<a href="#tutorial-getting-started---fundamentals" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>ITowns is a javascript framework for 3D geographic data visualisation.
+It can display a wide range of data such as ortho-images, Digital Elevation Models (DEM) or 3D models.</p>
+<p>ITowns is based on <a href="https://threejs.org/">Three.js</a>, which is a javascript library that implements WebGL to render sophisticated 3D Geometry on a webpage.</p>
+<p>In this tutorial, we shall be introduced to the fundamentals of iTowns : how it displays geographic data.</p>
+<hr>
+<h2 id="the-view" class="tsd-anchor-link">The View<a href="#the-view" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The support to display anything within iTowns is called a <a href="../classes/itowns.View.html" class="tsd-kind-class">View</a>.</p>
+<p>To provide geographic data visualization, a <a href="../classes/itowns.View.html" class="tsd-kind-class">View</a> contains a combination of <code>Layers</code> which, in a digital map environment, are visual representations of any geographic data.
+In other words, all data that are displayed using iTowns are supported by some <a href="../classes/itowns.Layer.html" class="tsd-kind-class">Layer</a>.</p>
+<p>Each <code>View</code> in iTowns displays 3D data in a unique Coordinates Reference System (CRS).
+Yet, the data displayed within a <code>View</code> do not necessarily have to be in the <code>View</code>'s CRS.
+ITowns comes with two pre-made <code>View</code> types : <a href="../classes/itowns.GlobeView.html" class="tsd-kind-class">GlobeView</a> and <a href="../classes/itowns.PlanarView.html" class="tsd-kind-class">PlanarView</a>.
+Each of these allows visualizing data from different types (raster or vector) and from different CRS.
+On this matter, iTowns distinguishes two cases :</p>
+<ul>
+<li>The first one regards data that are to be displayed as raster.
+These data can either be original raster data or vector data which are rasterized by iTowns and projected on the ground.
+Data from this type are displayed in a <code>GlobeView</code> if their source CRS is <a href="https://epsg.io/4326">WGS 84</a> or <a href="https://epsg.io/3857">Pseudo-Mercator</a>.
+However, if their source CRS defines a local projection (such as <a href="https://epsg.io/2154">RGF93 / Lambert 93</a> for instance), they are displayed in a <code>PlanarView</code>.</li>
+<li>On another hand, vector data that are to be displayed as 3D objects can be displayed in any type of <code>View</code>, regardless of their source CRS since they can be converted by iTowns.</li>
+</ul>
+<p>It is important to acknowledge the following facts regarding original raster data and <code>Views</code> :</p>
+<ul>
+<li>a <code>GlobeView</code> allows displaying multiple raster data from two different source CRS : <a href="https://epsg.io/4326">WGS 84</a> and <a href="https://epsg.io/3857">Pseudo-Mercator</a>,</li>
+<li>a <code>PlanarView</code> allows displaying multiple raster data, but all those data sources must have the same CRS.</li>
+</ul>
+<p>→<a href="WGS84_(EPSG_4326).html"><strong><code>Visit GlobeView tutorial</code></strong></a></p>
+<p>→<a href="Lambert_conformal_conic.html"><strong><code>Visit PlanarView tutorial</code></strong></a></p>
+<hr>
+<h2 id="protocols-and-data-formats" class="tsd-anchor-link">Protocols and data formats<a href="#protocols-and-data-formats" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>ITowns comes with a wide range of compatible data sources. All available sources can be seen in the <code>Source</code> section of the
+API documentation.
+iTowns supports all the main geographic protocols: <a href="https://www.ogc.org/standards/wms">Web Map Service</a> with <a href="../classes/itowns.WMSSource.html" class="tsd-kind-class">WMSSource</a>,
+<a href="https://www.ogc.org/standards/wmts">Web Map Tiled Service</a> with <a href="../classes/itowns.WMTSSource.html" class="tsd-kind-class">WMTSSource</a>, <a href="https://www.ogc.org/standards/wfs">Web Feature Service</a>
+with <a href="../classes/itowns.WFSSource.html" class="tsd-kind-class">WFSSource</a> and <a href="https://wiki.osgeo.org/wiki/Tile_Map_Service_Specification">Tile Map Service</a> and XYZ with <a href="../classes/itowns.TMSSource.html" class="tsd-kind-class">TMSSource</a>.</p>
+<p>iTowns also has sources for many data formats: <a href="https://docs.mapbox.com/help/glossary/vector-tiles/">vector tile</a> resources from <a href="https://www.mapbox.com/">MapBox</a> with <a href="../classes/itowns.VectorTilesSource.html" class="tsd-kind-class">VectorTilesSource</a>, <a href="https://github.com/potree/potree">Potree</a> (<a href="../classes/itowns.PotreeSource.html" class="tsd-kind-class">PotreeSource</a>) and
+<a href="https://entwine.io/">Entwine</a> (<a href="../classes/itowns.EntwinePointTileSource.html" class="tsd-kind-class">EntwinePointTileSource</a>) 3D point clouds, <a href="https://www.ogc.org/standards/3DTiles">3DTiles</a>
+mesh (b3dm) and point clouds (pnts) from web servers (<a href="../classes/itowns.OGC3DTilesSource.html" class="tsd-kind-class">OGC3DTilesSource</a>), from Cesium ion <a href="../classes/itowns.OGC3DTilesIonSource.html" class="tsd-kind-class">OGC3DTilesIonSource</a> and from the Google API <a href="../classes/itowns.OGC3DTilesGoogleSource.html" class="tsd-kind-class">OGC3DTilesGoogleSource</a>,
+<a href="https://geojson.org/">GeoJSON</a> with <a href="../classes/itowns.FileSource.html" class="tsd-kind-class">FileSource</a> and <a href="../variables/itowns.GeoJsonParser.html" class="tsd-kind-variable">GeoJsonParser</a>,
+<a href="https://www.ogc.org/standards/kml">KML</a> with <a href="../classes/itowns.FileSource.html" class="tsd-kind-class">FileSource</a> and <a href="../variables/itowns.KMLParser.html" class="tsd-kind-variable">KMLParser</a>, <a href="https://www.topografix.com/gpx.asp">GPX</a>
+with <a href="../classes/itowns.FileSource.html" class="tsd-kind-class">FileSource</a> and <a href="../variables/itowns.GpxParser.html" class="tsd-kind-variable">GpxParser</a> and oriented images with <a href="../classes/itowns.OrientedImageSource.html" class="tsd-kind-class">OrientedImageSource</a>.</p>
+<p>It is also possible to create your own source and/or your own parser to read and add data from any format or protocol that is not supported by itowns.</p>
+<hr>
+<h2 id="layers" class="tsd-anchor-link">Layers<a href="#layers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>It was earlier mentioned that data are displayed as <code>Layers</code> within iTowns.
+Several specific types of <code>Layers</code> exist, the use of which depends on the data to display :</p>
+<ul>
+<li><a href="../classes/itowns.ColorLayer.html" class="tsd-kind-class">ColorLayer</a> can be used to display raster graphics or vector data that needs to be rasterized to be projected on the ground (left picture in the table bellow),</li>
+<li><a href="../classes/itowns.ElevationLayer.html" class="tsd-kind-class">ElevationLayer</a> can be used to display 3D elevation models (center picture in the table bellow),</li>
+<li><a href="../classes/itowns.GeometryLayer.html" class="tsd-kind-class">GeometryLayer</a> can be used to display 2D vector data or 3D objects, such as geometric shapes or buildings modelling (right picture in the table bellow).</li>
+<li><a href="../classes/itowns.FeatureGeometryLayer.html" class="tsd-kind-class">FeatureGeometryLayer</a> is a pre-configured <a href="../classes/itowns.GeometryLayer.html" class="tsd-kind-class">GeometryLayer</a> which simplifies its implementation in given cases (e.g. to extrude 3D buildings).</li>
+<li><a href="../classes/itowns.PointCloudLayer.html" class="tsd-kind-class">PointCloudLayer</a> can be used to display 3D point clouds. Any point cloud formats are supported as long as the corresponding <code>Source</code> is provided.
+Some point clouds formats such as Potree, Las and Entwine already have parsers defined in itowns that you can use. For 3D Tiles point clouds (pnts), use
+<code>OGC3DTilesLayer</code>.</li>
+<li><a href="../classes/itowns.OGC3DTilesLayer.html" class="tsd-kind-class">OGC3DTilesLayer</a> can be used to display 3D Tiles datasets in version 1.0 (b3dm, pnts and gltf tiles are supported).</li>
+<li><a href="../classes/itowns.OrientedImageLayer.html" class="tsd-kind-class">OrientedImageLayer</a> can be used to display oriented images.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><img src="../media/Fundamentals-1.png" alt="color layer"></th>
+<th style="text-align:center"><img src="../media/Fundamentals-2.png" alt="elevation layer"></th>
+<th style="text-align:center"><img src="../media/Fundamentals-3.png" alt="geometry layer"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">A simple <code>ColorLayer</code> is displayed</td>
+<td style="text-align:center">An <code>ElevationLayer</code> is added to represent terrain elevation</td>
+<td style="text-align:center">A <code>GeometryLayer</code> is added to model the buildings</td>
+</tr>
+</tbody>
+</table>
+<p>Note that <a href="../classes/itowns.ColorLayer.html" class="tsd-kind-class">ColorLayer</a> and <a href="../classes/itowns.ElevationLayer.html" class="tsd-kind-class">ElevationLayer</a> don't have their own geometry and are always <em>attached</em> to a <a href="../classes/itowns.GeometryLayer.html" class="tsd-kind-class">GeometryLayer</a> (generally the layer representing the geometry of the globe or of the plane). <a href="../classes/itowns.ColorLayer.html" class="tsd-kind-class">ColorLayer</a> are projected onto this <a href="../classes/itowns.GeometryLayer.html" class="tsd-kind-class">GeometryLayer</a> and <a href="../classes/itowns.ElevationLayer.html" class="tsd-kind-class">ElevationLayer</a> are used to read elevation and to apply it to a <a href="../classes/itowns.GeometryLayer.html" class="tsd-kind-class">GeometryLayer</a>.</p>
+<hr>
+<h2 id="style" class="tsd-anchor-link">Style<a href="#style" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>ITowns can display vector data in two ways : the data can be displayed in a <a href="../classes/itowns.View.html" class="tsd-kind-class">View</a> as 3D objects, or as entities that are projected on the ground.
+You can see bellow pictures illustrating the two cases.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><img src="../media/Fundamentals-4.png" alt="flattened vector data"></th>
+<th style="text-align:center"><img src="../media/Fundamentals-5.png" alt="3d vector data"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Vector data projected on the ground</td>
+<td style="text-align:center">Vector data display as 3D objects</td>
+</tr>
+</tbody>
+</table>
+<p>In both ways, the appearance and positioning of the vector data can be adjusted by modifying the <a href="../classes/itowns.Style.html" class="tsd-kind-class">Style</a> parameter of the <code>Layer</code> the data are displayed in.
+The <a href="../classes/itowns.Style.html" class="tsd-kind-class">Style</a> in iTowns comes with several properties :</p>
+<ul>
+<li><code>fill</code> allows defining style rules for polygons interior,</li>
+<li><code>stroke</code> allows defining style rules for lines and polygons edges,</li>
+<li><code>point</code> allows defining style rules for points.</li>
+</ul>
+<p>Each of these three properties comes with a bunch of parameters to set vector data appearance and positioning, such as <code>color</code>, <code>opacity</code>, <code>width</code>, <code>base_altitude</code>...
+You can find a list of all the possible parameters in <a href="../classes/itowns.Style.html" class="tsd-kind-class">Style</a> documentation.</p>
+<p>These parameters can be set as static values or as functions of the vector data properties.
+For example, let's suppose some vector data contains polygons.
+Setting <code>fill.color</code> to <code>red</code> will color all the polygons in red.
+If on another hand, all polygons come with a <code>color</code> property within the vector data, you can access it within <code>Style</code> in two ways :</p>
+<ul>
+<li>either by using brackets, which in our example results in setting <code>fill.color</code> to <code>'{color}'</code> ;</li>
+<li>or by passing a method to the <code>fill.color</code> value.
+The first parameter of this method will automatically be an object containing all the properties of the vector data.
+In our example, the method could simply return the <code>color</code> property.</li>
+</ul>
+<p>ITowns offers the possibility to display labels attached to points.
+The content and appearance of the labels can be set the same way as for the polygons, lines and points : using a <code>Style</code> property which is called <code>text</code>.
+For instance, setting <code>text.field</code> to <code>'{name}'</code> will display a label on each point that has a <code>name</code> property within the vector data.
+The content of the label will be the content stored in the data under the <code>name</code> property.</p>
+<h3 id="vector-data-projected-on-the-ground" class="tsd-anchor-link">Vector data projected on the ground<a href="#vector-data-projected-on-the-ground" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>When vector data are flattened on the ground, they are displayed in a <a href="../classes/itowns.ColorLayer.html" class="tsd-kind-class">ColorLayer</a>.
+In that case, the data basically consist in polygons, lines or points.
+Their appearance can be adjusted by modifying the <a href="../classes/itowns.Style.html" class="tsd-kind-class">Style</a> of the <a href="../classes/itowns.ColorLayer.html" class="tsd-kind-class">ColorLayer</a>.
+Yet, their positioning can't be modified since it is computed so that tey appear projected on the ground.</p>
+<p>→<a href="Projected_on_the_ground.html"><strong><code>Visit tutorial</code></strong></a></p>
+<h3 id="vector-data-displayed-as-3d-objects" class="tsd-anchor-link">Vector data displayed as 3D objects<a href="#vector-data-displayed-as-3d-objects" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>In the case of vector data represented as 3D objects, the data are displayed in a <a href="../classes/itowns.GeometryLayer.html" class="tsd-kind-class">GeometryLayer</a>.
+The appearance and positioning of the vector data can be adjusted by modifying the <a href="../classes/itowns.Style.html" class="tsd-kind-class">Style</a> of the <a href="../classes/itowns.GeometryLayer.html" class="tsd-kind-class">GeometryLayer</a>.
+Two parameters allow modifying the data position :</p>
+<ul>
+<li><code>base_altitude</code> which defines the altitude at the base of the 3D objects ;</li>
+<li><code>extrusion_height</code> which defines the height of the 3D objects, giving them volume.</li>
+</ul>
+<p>For example, given a set of polygons, setting <code>fill.base_altitude</code> to <code>500</code> and <code>fill.extrusion_height</code> to <code>20</code> will render extruded polygon expanding between 500 and 520 meters of altitude.</p>
+<p>→<a href="As_3D_objects.html"><strong><code>Visit tutorial</code></strong></a></p>
+</div></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#tutorial-getting-started---fundamentals"><span>Tutorial : <wbr/>Getting started -<wbr/> <wbr/>Fundamentals</span></a>
+<ul>
+<li><a href="#the-view"><span>The <wbr/>View</span></a></li>
+<li><a href="#protocols-and-data-formats"><span>Protocols and data formats</span></a></li>
+<li><a href="#layers"><span>Layers</span></a></li>
+<li><a href="#style"><span>Style</span></a></li>
+<li>
+<ul>
+<li><a href="#vector-data-projected-on-the-ground"><span>Vector data projected on the ground</span></a></li>
+<li><a href="#vector-data-displayed-as-3d-objects"><span>Vector data displayed as 3<wbr/>D objects</span></a></li></ul></li></ul></div></details></div>
+<div class="site-menu">
+<div class="itowns-version-switch" style="margin-bottom: 1rem;"><label for="itowns-version-switch">Version: </label><select id="itowns-version-switch" style="background: var(--color-background-secondary); color: var(--color-text); border: 1px solid var(--color-accent); border-radius: 4px; padding: 2px 6px;"><option value="latest">latest</option><option value="next">next</option></select><script>(() => {
+    const select = document.getElementById('itowns-version-switch');
+    const match = location.pathname.match(/^(.*\/itowns)(\/dev)?\/docs\/(.*)$/);
+    const root = match ? match[1] : 'https://www.itowns-project.org/itowns';
+    const page = match ? match[3] : '';
+    if (match) { select.value = match[2] ? 'next' : 'latest'; }
+    select.addEventListener('change', async () => {
+        const home = root + (select.value === 'next' ? '/dev' : '') + '/docs/';
+        let target = home + page + location.hash;
+        try {
+            const res = await fetch(home + page, { method: 'HEAD' });
+            if (!res.ok) { target = home; }
+        } catch (e) {
+            target = home;
+        }
+        location.href = target;
+    });
+})();</script></div>
+<nav class="tsd-navigation"><a href="../modules.html">iTowns - v2.47.0</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>
