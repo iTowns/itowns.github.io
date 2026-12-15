@@ -2,6 +2,8 @@ source "https://rubygems.org"
 
 gem "jekyll", "~> 4.4.1"
 gem "sass-embedded", "< 1.100.0"
+# Required by liquid 4.x; no longer a default gem since Ruby 3.4.
+gem "bigdecimal"
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
 # and associated library.
